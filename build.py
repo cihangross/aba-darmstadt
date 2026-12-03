@@ -80,10 +80,10 @@ def head(title, desc, path, extra_schema="", noindex=False):
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">{robots}
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:locale" content="de_DE">
+<meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b3d6b"><meta property="og:url" content="{url}"><meta property="og:locale" content="de_DE">
 <link rel="stylesheet" href="/style.css">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-{extra_schema}
+{extra_schema}{crumbs(path)}
 </head><body>"""
 
 def header():
@@ -123,6 +123,30 @@ def faq_schema(items):
 
 def faq_html(items):
     return "".join(f"<details><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in items)
+
+NAMES = {f"/{x[0]}/": x[1] for x in SERVICES}
+NAMES.update({f"/schluesseldienst-{d[0]}/": d[1] for d in DISTRICTS})
+NAMES.update({f"/ratgeber/{p['slug']}/": p["title"] for p in POSTS})
+NAMES.update({f"/darmstadt/{t['slug']}/": t["title"] for t in TOPICS})
+NAMES.update({"/einsatzgebiet/": "Einsatzgebiet", "/ratgeber/": "Ratgeber", "/kontakt/": "Kontakt"})
+SVC_NAME = {x[0]: x[1] for x in SERVICES}
+
+def crumbs(path):
+    items = [("Start", DOMAIN + "/")]
+    if path in NAMES:
+        if path.startswith("/schluesseldienst-"):
+            items.append(("Einsatzgebiet", DOMAIN + "/einsatzgebiet/"))
+        elif path.startswith("/ratgeber/") and path != "/ratgeber/":
+            items.append(("Ratgeber", DOMAIN + "/ratgeber/"))
+        elif path.startswith("/darmstadt/"):
+            t = next(t for t in TOPICS if f"/darmstadt/{t['slug']}/" == path)
+            items.append((SVC_NAME[t["svc"]], DOMAIN + f"/{t['svc']}/"))
+        items.append((NAMES[path], DOMAIN + path))
+    if len(items) < 2:
+        return ""
+    d = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+    return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
 
 pages = {}  # path -> html
 sitemap = []
@@ -311,6 +335,7 @@ for path, content in pages.items():
 
 shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
 shutil.copy(os.path.join(ROOT, "assets", "favicon.svg"), os.path.join(OUT, "favicon.svg"))
+shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for p, pr in sitemap:
