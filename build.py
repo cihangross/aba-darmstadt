@@ -42,6 +42,9 @@ SERVICES = [
      ["Neuplanung", "Erweiterung", "Zylindertausch in Anlagen"]),
 ]
 
+from extras import NEW_SERVICES, EXTRA
+SERVICES += NEW_SERVICES
+
 DISTRICTS = [
     ("darmstadt-mitte", "Darmstadt-Mitte", "Innenstadt, Martinsviertel, Johannesviertel, Woogsviertel", "Im dicht bebauten Zentrum mit vielen Altbauten sind Haustüren und Wohnungstüren oft ältere Modelle. Hier hilft zerstörungsfreies Öffnen besonders."),
     ("eberstadt", "Eberstadt", "Eberstadt, Mühltal-Nähe, Richtung Odenwald", "Im Süden von Darmstadt gibt es viele Ein- und Mehrfamilienhäuser. Auch Garagen-, Keller- und Nebentüren sind oft Teil des Einsatzes."),
@@ -86,7 +89,7 @@ def header():
     nav = "".join(f'<a href="/{s[0]}/">{E(s[1].split(" und ")[0])}</a>' for s in SERVICES[:4])
     return f"""<header class="top"><div class="wrap bar">
 <a class="logo" href="/">{E(CFG['brand'])}<small>Darmstadt</small></a>
-<nav>{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/ratgeber/">Ratgeber</a><a href="/kontakt/">Kontakt</a></nav>
+<nav>{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/kontakt/">Kontakt</a></nav>
 {tel_btn("btn sm")}</div></header>"""
 
 def footer():
@@ -151,26 +154,36 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <p>Auch im Umland sind wir erreichbar: {E(", ".join(NEARBY))}. Alle Orte finden Sie unter <a href="/einsatzgebiet/">Einsatzgebiet</a>.</p></section>
 <section class="alt"><div class="wrap"><h2>Transparenz: Wer wir sind</h2>
 <p>{E(CFG['company'])} hat den Hauptsitz in {E(CFG['hq_city'])} und ist mit mobilen Einsätzen auch im Raum Darmstadt tätig. Wir haben kein Ladengeschäft in Darmstadt und sagen Ihnen das lieber offen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen.</p></div></section>
-<section class="alt"><div class="wrap"><h2>Ratgeber: Schlüsseldienst in Darmstadt</h2>
-<div class="cards">{"".join(f'<a class="card" href="/ratgeber/{p["slug"]}/"><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p></a>' for p in POSTS[:3])}</div>
-<p><a href="/ratgeber/">Alle Ratgeber-Artikel ansehen</a></p></div></section>
 <section class="wrap"><h2>Häufige Fragen</h2>{faq_html(FAQ)}</section>
 """ + footer()
 add("/", home, "1.0")
 
 # ---------- Leistungsseiten ----------
 for slug, name, short, paras, bullets in SERVICES:
-    related = [p for p in POSTS if p['svc'] == slug]
+    ex = EXTRA.get(slug, {})
+    related = [p for p in POSTS if p["svc"] == slug]
     rel = ""
     if related:
-        rel = "<h2>Mehr zum Thema im Ratgeber</h2><ul>" + "".join(f'<li><a href="/ratgeber/{p["slug"]}/">{E(p["title"])}</a></li>' for p in related) + "</ul>"
+        rel = "<h2>Mehr zum Thema</h2><ul>" + "".join(f'<li><a href="/ratgeber/{p["slug"]}/">{E(p["title"])}</a></li>' for p in related) + "</ul>"
     others = "".join(f'<li><a href="/{s[0]}/">{E(s[1])}</a></li>' for s in SERVICES if s[0] != slug)
+    when = ("<h2>Wann Sie uns brauchen</h2><ul class=\"ticks\">" + "".join(f"<li>{E(w)}</li>" for w in ex.get("when", [])) + "</ul>") if ex.get("when") else ""
+    dar = f"<h2>{E(name)} in Darmstadt</h2><p>{E(ex['darmstadt'])}</p>" if ex.get("darmstadt") else ""
+    faqs = ex.get("faq", [])
+    faq_block = f"<h2>Häufige Fragen</h2>{faq_html(faqs)}" if faqs else ""
+    svc_schema = '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "Service", "name": f"{name} in Darmstadt", "serviceType": name,
+        "description": short, "areaServed": {"@type": "City", "name": "Darmstadt"},
+        "provider": {"@type": "Locksmith", "name": CFG["brand"], "telephone": TEL, "url": DOMAIN + "/"}}, ensure_ascii=False) + "</script>"
+    schema = locksmith_schema() + svc_schema + (faq_schema(faqs) if faqs else "")
     title = f"{name} Darmstadt | ABA Schlüsseldienst 24h"
-    body = head(title, f"{name} in Darmstadt und Umgebung: {short}", f"/{slug}/", locksmith_schema()) + header() + f"""
+    body = head(title, f"{name} in Darmstadt und Umgebung: {short}", f"/{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › {E(name)}</nav>
 <h1>{E(name)} in Darmstadt</h1><p class="lead">{E(short)}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in paras)}
 <h2>Das gehört dazu</h2><ul class="ticks">{"".join(f"<li>{E(b)}</li>" for b in bullets)}</ul>
+{when}{dar}
+<h2>So läuft es ab</h2><ol class="steps"><li>Sie rufen an und schildern die Lage.</li><li>Sie erfahren den Festpreis und die Anfahrtszeit.</li><li>Wir erledigen die Arbeit möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung.</li></ol>
+{faq_block}
 <h2>Einsatzorte</h2><p>{E(name)} bieten wir in ganz Darmstadt an, unter anderem in {E(", ".join(d[1] for d in DISTRICTS))} sowie in {E(", ".join(NEARBY[:4]))} und weiteren Orten.</p>
 {rel}<h2>Weitere Leistungen</h2><ul>{others}</ul></main>""" + footer()
     add(f"/{slug}/", body, "0.9")
