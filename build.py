@@ -65,6 +65,7 @@ FAQ = [
 ]
 
 from posts import POSTS
+from topics import TOPICS
 
 def tel_btn(cls="btn"):
     return f'<a class="{cls}" href="tel:{TEL}">📞 {E(PHONE)}</a>'
@@ -165,6 +166,9 @@ for slug, name, short, paras, bullets in SERVICES:
     rel = ""
     if related:
         rel = "<h2>Mehr zum Thema</h2><ul>" + "".join(f'<li><a href="/ratgeber/{p["slug"]}/">{E(p["title"])}</a></li>' for p in related) + "</ul>"
+    tl = [t for t in TOPICS if t["svc"] == slug]
+    if tl:
+        rel += "<h2>Darmstadt: weitere Hilfe</h2><ul>" + "".join(f'<li><a href="/darmstadt/{t["slug"]}/">{E(t["title"])}</a></li>' for t in tl) + "</ul>"
     others = "".join(f'<li><a href="/{s[0]}/">{E(s[1])}</a></li>' for s in SERVICES if s[0] != slug)
     when = ("<h2>Wann Sie uns brauchen</h2><ul class=\"ticks\">" + "".join(f"<li>{E(w)}</li>" for w in ex.get("when", [])) + "</ul>") if ex.get("when") else ""
     dar = f"<h2>{E(name)} in Darmstadt</h2><p>{E(ex['darmstadt'])}</p>" if ex.get("darmstadt") else ""
@@ -260,6 +264,22 @@ for p in POSTS:
 <h2>Einsatzorte in Darmstadt</h2><p class="chips">{dist}</p>
 <h2>Weitere Artikel</h2><ul>{more}</ul></main>""" + footer()
     add(f"/ratgeber/{p['slug']}/", body, "0.7")
+
+# ---------- Darmstadt-Themenseiten (nur von Leistungsseiten und untereinander verlinkt) ----------
+for t in TOPICS:
+    svc = next(x for x in SERVICES if x[0] == t["svc"])
+    more = "".join(f'<li><a href="/darmstadt/{q["slug"]}/">{E(q["title"])}</a></li>' for q in TOPICS if q["slug"] != t["slug"])
+    schema = locksmith_schema() + '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "Article", "headline": t["title"], "description": t["desc"],
+        "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "de", "about": {"@type": "City", "name": "Darmstadt"},
+        "author": {"@type": "Organization", "name": CFG["company"]}, "publisher": {"@type": "Organization", "name": CFG["company"]},
+        "mainEntityOfPage": f"{DOMAIN}/darmstadt/{t['slug']}/"}, ensure_ascii=False) + "</script>"
+    body = head(t["title"] + " | ABA Darmstadt", t["desc"], f"/darmstadt/{t['slug']}/", schema) + header() + f"""
+<main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/{svc[0]}/">{E(svc[1])}</a></nav>
+<h1>{E(t["title"])}</h1>{render_body(t["body"])}
+<div class="cta"><b>Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a>. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
+<h2>Das könnte Sie auch interessieren</h2><ul>{more}</ul></main>""" + footer()
+    add(f"/darmstadt/{t['slug']}/", body, "0.7")
 
 # ---------- Impressum / Datenschutz ----------
 body = head("Impressum", "Impressum", "/impressum/", noindex=True) + header() + f"""
