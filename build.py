@@ -89,14 +89,14 @@ def head(title, desc, path, extra_schema="", noindex=False):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b3d6b"><meta property="og:url" content="{url}"><meta property="og:locale" content="de_DE">
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {extra_schema}{crumbs(path)}
 </head><body>"""
 
 def header():
     nav = "".join(f'<a href="/{x[0]}/">{E(x[1].split(" und ")[0])}</a>' for x in SERVICES[:4])
     return f"""<header class="top"><div class="wrap bar">
-<a class="logo" href="/"><span class="logo-i">{ICON_KEY}</span><span class="logo-t">{E(CFG['brand'])}<small>Darmstadt</small></span></a>
+<a class="logo" href="/"><img class="logo-img" src="/logo.png" width="46" height="46" alt="ABA Schlüsseldienst Logo"><span class="logo-t">{E(CFG['brand'])}<small>Darmstadt</small></span></a>
 <nav class="dnav">{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/kontakt/">Kontakt</a></nav>
 <a class="btn sm" href="tel:{TEL}">{ICON_PHONE}<span>Anrufen</span></a></div></header>"""
 
@@ -113,7 +113,7 @@ def footer():
 
 def locksmith_schema():
     d = {"@context": "https://schema.org", "@type": "Locksmith", "name": CFG["brand"] + " Darmstadt",
-         "url": DOMAIN + "/", "telephone": TEL, "email": CFG["email"],
+         "url": DOMAIN + "/", "logo": DOMAIN + "/logo.png", "image": DOMAIN + "/og.png", "telephone": TEL, "email": CFG["email"],
          "areaServed": [{"@type": "City", "name": "Darmstadt"}] + [{"@type": "City", "name": n} for n in NEARBY],
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
               "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
@@ -351,7 +351,8 @@ for path, content in pages.items():
     open(fp, "w", encoding="utf-8").write(content)
 
 shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
-shutil.copy(os.path.join(ROOT, "assets", "favicon.svg"), os.path.join(OUT, "favicon.svg"))
+for _f in ("logo.png", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png"):
+    shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
 shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

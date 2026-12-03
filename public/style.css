@@ -114,3 +114,4 @@ footer li{margin:4px 0}
 .keybig{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .btn,.article a.btn,.cta a.btn{color:#1a1205}
 .btn.ghost,.article a.btn.ghost{color:var(--text)}
+.logo-img{width:46px;height:46px;border-radius:50%;background:#fff;flex:none;box-shadow:0 6px 20px rgba(0,0,0,.45);object-fit:cover}
