@@ -61,41 +61,7 @@ FAQ = [
     ("Haben Sie ein Ladengeschäft in Darmstadt?", "Nein. Unser Hauptsitz ist in Karlsruhe. Für Einsätze in Darmstadt und Umgebung sind wir mobil im Einsatz. Wir sagen Ihnen am Telefon offen, wie und wann wir bei Ihnen sind."),
 ]
 
-POSTS = [
-    ("tuer-zugefallen-was-tun", "Tür zugefallen: Was tun? Ruhe bewahren und richtig handeln",
-     "Tür zugefallen, Schlüssel drinnen? So gehen Sie vor und wann ein Schlüsseldienst nötig ist.",
-     ["Eine zugefallene Tür ist ärgerlich, aber meist kein Drama. Entscheidend ist der Unterschied: Bei einer nur zugefallenen Tür ist die Falle eingerastet, aber nicht abgeschlossen. Bei einer abgeschlossenen Tür ist der Riegel zusätzlich herausgedreht.",
-      "Versuchen Sie niemals, die Tür mit Gewalt aufzubrechen. Das beschädigt Rahmen und Schloss und wird oft teurer als die Öffnung durch einen Fachbetrieb. Auch Tricks mit Kreditkarten funktionieren bei modernen Türen kaum und können das Schloss beschädigen.",
-      "Prüfen Sie, ob jemand einen Zweitschlüssel hat: Nachbarn, Familie, Hausverwaltung oder Vermieter. Wenn nicht, rufen Sie einen Schlüsseldienst an.",
-      "Fragen Sie am Telefon nach dem Festpreis und danach, ob zerstörungsfrei geöffnet wird. Seriöse Anbieter nennen beides vorab."],
-     "tueroeffnung"),
-    ("schluesseldienst-kosten-abzocke-erkennen", "Schlüsseldienst-Kosten: So erkennen Sie unseriöse Angebote",
-     "Woran Sie einen seriösen Schlüsseldienst erkennen und welche Fragen Sie vor der Beauftragung stellen sollten.",
-     ["Der Ruf mancher Schlüsseldienste ist schlecht, weil einzelne Anbieter mit Lockpreisen werben und vor Ort deutlich mehr verlangen. Mit ein paar Fragen schützen Sie sich.",
-      "Fragen Sie am Telefon nach einem Festpreis inklusive Anfahrt, Arbeitszeit, Material und möglicher Zuschläge für Nacht, Wochenende oder Feiertag. Lassen Sie sich außerdem den Firmennamen und den Firmensitz nennen.",
-      "Vorsicht ist geboten, wenn nur ein Preis ab X Euro genannt wird, kein Firmenname fällt oder der Anbieter sofort auf Aufbohren besteht, ohne die zerstörungsfreie Öffnung zu versuchen.",
-      "Zahlen Sie erst nach erledigter Arbeit und lassen Sie sich eine ordentliche Rechnung geben. Bei Zweifeln können Sie sich bei der Verbraucherzentrale informieren."],
-     "tueroeffnung"),
-    ("einbruchschutz-zusatzschloss-panzerriegel", "Einbruchschutz an der Wohnungstür: Zusatzschloss, Panzerriegel und Zylinderschutz",
-     "Welche Maßnahmen die Wohnungstür sicherer machen und was sie bringen.",
-     ["Die Wohnungstür ist für viele Einbrecher der erste Angriffspunkt. Schon einfache Nachrüstungen erhöhen den Widerstand spürbar.",
-      "Ein Zusatzschloss sichert die Tür an einer zweiten Stelle. Ein Panzerriegel verteilt die Kraft über die Türbreite. Ein Zylinderschutz erschwert das Abbrechen oder Ziehen des Zylinders.",
-      "Welche Lösung sinnvoll ist, hängt von Tür, Rahmen und Mietsituation ab. In Mietwohnungen sollten Sie vor Änderungen mit dem Vermieter sprechen.",
-      "Wir beraten Sie unverbindlich und empfehlen nur, was zu Ihrer Tür passt."],
-     "einbruchschutz"),
-    ("autoschluessel-verloren-was-tun", "Autoschlüssel verloren oder eingeschlossen: Ihre Optionen",
-     "Was Sie bei verlorenem oder im Auto eingeschlossenem Schlüssel tun können.",
-     ["Ist der Schlüssel im Auto eingeschlossen, kann ein Fachmann viele Fahrzeuge mit Spezialwerkzeug öffnen, ohne Lack und Dichtungen zu beschädigen.",
-      "Bei einem verlorenen Schlüssel kommt es auf Marke, Modell und Schlüsselart an. Manche Schlüssel lassen sich vor Ort ersetzen, bei anderen ist die Werkstatt der richtige Weg. Ein Anruf klärt das meist schnell.",
-      "Halten Sie Fahrzeugtyp, Baujahr und Standort bereit. Falls vorhanden, hilft ein Zweitschlüssel beim Nachfertigen."],
-     "autoschluessel-notoeffnung"),
-    ("schliesszylinder-tauschen-wann-noetig", "Schließzylinder tauschen: Wann es sinnvoll oder nötig ist",
-     "Schlüssel verloren, Einbruch, Umzug: In diesen Fällen sollten Sie den Zylinder wechseln.",
-     ["Ein Zylindertausch ist sinnvoll, wenn ein Schlüssel verloren ging, nach einem Einbruch, bei Mieterwechsel oder wenn der Zylinder klemmt oder verschlissen ist.",
-      "Moderne Zylinder bieten zusätzlichen Schutz gegen Aufbohren, Ziehen und Picking. Die richtige Länge ist wichtig: Steht der Zylinder zu weit über, bietet er Angreifern eine Angriffsfläche.",
-      "Der Tausch selbst dauert meist nur wenige Minuten. Wir messen vor Ort aus und bauen einen passenden Zylinder ein."],
-     "schlosswechsel"),
-]
+from posts import POSTS
 
 def tel_btn(cls="btn"):
     return f'<a class="{cls}" href="tel:{TEL}">📞 {E(PHONE)}</a>'
@@ -120,7 +86,7 @@ def header():
     nav = "".join(f'<a href="/{s[0]}/">{E(s[1].split(" und ")[0])}</a>' for s in SERVICES[:4])
     return f"""<header class="top"><div class="wrap bar">
 <a class="logo" href="/">{E(CFG['brand'])}<small>Darmstadt</small></a>
-<nav>{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/kontakt/">Kontakt</a></nav>
+<nav>{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/ratgeber/">Ratgeber</a><a href="/kontakt/">Kontakt</a></nav>
 {tel_btn("btn sm")}</div></header>"""
 
 def footer():
@@ -185,16 +151,19 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <p>Auch im Umland sind wir erreichbar: {E(", ".join(NEARBY))}. Alle Orte finden Sie unter <a href="/einsatzgebiet/">Einsatzgebiet</a>.</p></section>
 <section class="alt"><div class="wrap"><h2>Transparenz: Wer wir sind</h2>
 <p>{E(CFG['company'])} hat den Hauptsitz in {E(CFG['hq_city'])} und ist mit mobilen Einsätzen auch im Raum Darmstadt tätig. Wir haben kein Ladengeschäft in Darmstadt und sagen Ihnen das lieber offen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen.</p></div></section>
+<section class="alt"><div class="wrap"><h2>Ratgeber: Schlüsseldienst in Darmstadt</h2>
+<div class="cards">{"".join(f'<a class="card" href="/ratgeber/{p["slug"]}/"><h3>{E(p["title"])}</h3><p>{E(p["desc"])}</p></a>' for p in POSTS[:3])}</div>
+<p><a href="/ratgeber/">Alle Ratgeber-Artikel ansehen</a></p></div></section>
 <section class="wrap"><h2>Häufige Fragen</h2>{faq_html(FAQ)}</section>
 """ + footer()
 add("/", home, "1.0")
 
 # ---------- Leistungsseiten ----------
 for slug, name, short, paras, bullets in SERVICES:
-    related = [p for p in POSTS if p[4] == slug]
+    related = [p for p in POSTS if p['svc'] == slug]
     rel = ""
     if related:
-        rel = "<h2>Mehr zum Thema im Ratgeber</h2><ul>" + "".join(f'<li><a href="/ratgeber/{p[0]}/">{E(p[1])}</a></li>' for p in related) + "</ul>"
+        rel = "<h2>Mehr zum Thema im Ratgeber</h2><ul>" + "".join(f'<li><a href="/ratgeber/{p["slug"]}/">{E(p["title"])}</a></li>' for p in related) + "</ul>"
     others = "".join(f'<li><a href="/{s[0]}/">{E(s[1])}</a></li>' for s in SERVICES if s[0] != slug)
     title = f"{name} Darmstadt | ABA Schlüsseldienst 24h"
     body = head(title, f"{name} in Darmstadt und Umgebung: {short}", f"/{slug}/", locksmith_schema()) + header() + f"""
@@ -240,24 +209,44 @@ body = head("Kontakt | ABA Schlüsseldienst Darmstadt Notdienst", "Notdienst 24/
 <p>Einsatzgebiet Darmstadt: mobiler Service, kein Ladengeschäft vor Ort.</p></main>""" + footer()
 add("/kontakt/", body, "0.6")
 
-# ---------- Ratgeber (Footer-verlinkt, nicht im Hauptmenü) ----------
-items = "".join(f'<li><a href="/ratgeber/{p[0]}/"><b>{E(p[1])}</b></a><br>{E(p[2])}</li>' for p in POSTS)
-body = head("Ratgeber: Tipps rund um Schlüsseldienst und Einbruchschutz", "Praktische Tipps zu Türöffnung, Schlosswechsel, Einbruchschutz und Autoschlüsseln.", "/ratgeber/") + header() + f"""
-<main class="wrap article"><h1>Ratgeber</h1><ul class="posts">{items}</ul></main>""" + footer()
-add("/ratgeber/", body, "0.6")
+# ---------- Ratgeber (im Hauptmenue, auf Startseite, im Footer) ----------
+def render_body(parts):
+    out = ""
+    for p in parts:
+        if isinstance(p, tuple):
+            out += f"<h2>{E(p[1])}</h2>"
+        elif isinstance(p, list):
+            out += "<ul>" + "".join(f"<li>{E(i)}</li>" for i in p) + "</ul>"
+        else:
+            out += f"<p>{E(p)}</p>"
+    return out
 
-for slug, title, desc, paras, svc_slug in POSTS:
-    svc = next(s for s in SERVICES if s[0] == svc_slug)
+items = "".join(f'<li><a href="/ratgeber/{p["slug"]}/"><b>{E(p["title"])}</b></a><br>{E(p["desc"])}</li>' for p in POSTS)
+body = head("Ratgeber Schlüsseldienst Darmstadt: Tipps zu Türöffnung & Einbruchschutz",
+            "Ratgeber für Darmstadt: Tipps zu Türöffnung, Schlosswechsel, Einbruchschutz, Autoschlüssel und Kosten.", "/ratgeber/", locksmith_schema()) + header() + f"""
+<main class="wrap article"><nav class="crumb"><a href="/">Start</a> › Ratgeber</nav>
+<h1>Ratgeber Schlüsseldienst Darmstadt</h1><p class="lead">Praktische Tipps für Darmstadt und Umgebung.</p><ul class="posts">{items}</ul></main>""" + footer()
+add("/ratgeber/", body, "0.8")
+
+for p in POSTS:
+    svc = next(x for x in SERVICES if x[0] == p["svc"])
+    others = [q for q in POSTS if q["slug"] != p["slug"]]
+    more = "".join(f'<li><a href="/ratgeber/{q["slug"]}/">{E(q["title"])}</a></li>' for q in others[:4])
+    dist = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)
     schema = '<script type="application/ld+json">' + json.dumps({
-        "@context": "https://schema.org", "@type": "BlogPosting", "headline": title, "description": desc,
+        "@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
         "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "de",
+        "about": {"@type": "City", "name": "Darmstadt"},
         "author": {"@type": "Organization", "name": CFG["company"]},
-        "mainEntityOfPage": f"{DOMAIN}/ratgeber/{slug}/"}, ensure_ascii=False) + "</script>"
-    body = head(title + " | Ratgeber", desc, f"/ratgeber/{slug}/", schema) + header() + f"""
+        "publisher": {"@type": "Organization", "name": CFG["company"]},
+        "mainEntityOfPage": f"{DOMAIN}/ratgeber/{p['slug']}/"}, ensure_ascii=False) + "</script>"
+    body = head(p["title"] + " | ABA Ratgeber", p["desc"], f"/ratgeber/{p['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/ratgeber/">Ratgeber</a></nav>
-<h1>{E(title)}</h1>{"".join(f"<p>{E(p)}</p>" for p in paras)}
-<div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a>.<br>{tel_btn("btn")}</div></main>""" + footer()
-    add(f"/ratgeber/{slug}/", body, "0.5")
+<h1>{E(p["title"])}</h1>{render_body(p["body"])}
+<div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
+<h2>Einsatzorte in Darmstadt</h2><p class="chips">{dist}</p>
+<h2>Weitere Artikel</h2><ul>{more}</ul></main>""" + footer()
+    add(f"/ratgeber/{p['slug']}/", body, "0.7")
 
 # ---------- Impressum / Datenschutz ----------
 body = head("Impressum", "Impressum", "/impressum/", noindex=True) + header() + f"""
