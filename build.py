@@ -11,6 +11,13 @@ E = html.escape
 DOMAIN = CFG["domain"].rstrip("/")
 PHONE, TEL = CFG["phone_display"], CFG["phone_tel"]
 TODAY = datetime.date.today().isoformat()
+def _svg(inner, cls="ic", vb="0 0 24 24"):
+    return f'<svg class="{cls}" viewBox="{vb}" aria-hidden="true">{inner}</svg>'
+ICON_KEY = _svg('<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>')
+ICON_PHONE = _svg('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>')
+ICON_MAIL = _svg('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>')
+ICON_PIN = _svg('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')
+ICON_KEY_BIG = _svg('<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>', "keybig")
 
 SERVICES = [
     ("tueroeffnung", "Türöffnung", "Tür zugefallen oder abgeschlossen? Wir öffnen schonend und möglichst ohne Schaden am Schloss.",
@@ -68,7 +75,7 @@ from posts import POSTS
 from topics import TOPICS
 
 def tel_btn(cls="btn"):
-    return f'<a class="{cls}" href="tel:{TEL}">📞 {E(PHONE)}</a>'
+    return f'<a class="{cls}" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a>'
 
 def head(title, desc, path, extra_schema="", noindex=False):
     url = DOMAIN + path
@@ -87,11 +94,11 @@ def head(title, desc, path, extra_schema="", noindex=False):
 </head><body>"""
 
 def header():
-    nav = "".join(f'<a href="/{s[0]}/">{E(s[1].split(" und ")[0])}</a>' for s in SERVICES[:4])
+    nav = "".join(f'<a href="/{x[0]}/">{E(x[1].split(" und ")[0])}</a>' for x in SERVICES[:4])
     return f"""<header class="top"><div class="wrap bar">
-<a class="logo" href="/">{E(CFG['brand'])}<small>Darmstadt</small></a>
-<nav>{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/kontakt/">Kontakt</a></nav>
-{tel_btn("btn sm")}</div></header>"""
+<a class="logo" href="/"><span class="logo-i">{ICON_KEY}</span><span class="logo-t">{E(CFG['brand'])}<small>Darmstadt</small></span></a>
+<nav class="dnav">{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/kontakt/">Kontakt</a></nav>
+<a class="btn sm" href="tel:{TEL}">{ICON_PHONE}<span>Anrufen</span></a></div></header>"""
 
 def footer():
     svc = "".join(f'<li><a href="/{s[0]}/">{E(s[1])}</a></li>' for s in SERVICES)
@@ -101,7 +108,7 @@ def footer():
 <div><strong>Leistungen</strong><ul>{svc}</ul></div>
 <div><strong>Einsatzorte</strong><ul>{dist}</ul><p><a href="/ratgeber/">Ratgeber</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></div>
 </div></footer>
-<a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">📞 Jetzt anrufen</a>
+<a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">{ICON_PHONE}</a>
 </body></html>"""
 
 def locksmith_schema():
@@ -157,29 +164,39 @@ def add(path, html_text, prio="0.7", index=True):
         sitemap.append((path, prio))
 
 # ---------- Startseite ----------
-svc_cards = "".join(f'<a class="card" href="/{s[0]}/"><h3>{E(s[1])}</h3><p>{E(s[2])}</p></a>' for s in SERVICES)
+svc_cards = "".join(f'<a class="card" href="/{x[0]}/"><h3>{E(x[1])}</h3><p>{E(x[2])}</p><span class="more">Mehr erfahren →</span></a>' for x in SERVICES)
+MAIL = f'mailto:{CFG["email"]}?subject=Anfrage%20Schl%C3%BCsseldienst%20Darmstadt'
 home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | ABA",
             "Schlüsseldienst für Darmstadt und Umgebung: 24h Notdienst, Türöffnung ohne Schaden, Festpreis vorab am Telefon. Jetzt anrufen.",
             "/", locksmith_schema() + faq_schema(FAQ)) + header() + f"""
-<section class="hero"><div class="wrap">
-<h1>Schlüsseldienst Darmstadt: 24h Notdienst mit Festpreis vorab</h1>
-<p class="lead">Tür zugefallen, Schlüssel verloren oder Schloss defekt? Wir öffnen schonend, nennen den Preis vor dem Einsatz und starten erst nach Ihrem Ja.</p>
-<p>{tel_btn("btn big")}</p>
-<ul class="ticks"><li>24 Stunden, 365 Tage erreichbar</li><li>Festpreis vorab am Telefon</li><li>Zerstörungsfrei, wo immer möglich</li><li>Einsatz in ganz Darmstadt und Umgebung</li></ul>
+<section class="hero"><div class="wrap hero-grid"><div>
+<p class="pill">{ICON_PIN}<span>Darmstadt · Südhessen · Notdienst</span></p>
+<h1>Schlüsseldienst <span class="acc">Darmstadt</span></h1>
+<p class="sub">24/7 Türöffnung zum Festpreis</p>
+<p class="lead">Ausgesperrt in Darmstadt oder Umgebung? Wir öffnen Ihre Tür <strong>zerstörungsfrei</strong>, wo immer es geht, und nennen den <strong>Festpreis vorab</strong> am Telefon. Tag und Nacht erreichbar.</p>
+<p class="ctas">{tel_btn("btn big")}<a class="btn big ghost" href="{MAIL}">{ICON_MAIL}<span>Anfrage senden</span></a></p>
+</div>
+<div class="vis"><div class="art">{ICON_KEY_BIG}</div>
+<div class="stats"><div class="stat"><b>24/7</b><span>Notdienst</span></div><div class="stat"><b>Festpreis</b><span>vorab am Telefon</span></div><div class="stat"><b>Schonend</b><span>möglichst ohne Schaden</span></div></div></div>
 </div></section>
-<section class="wrap"><h2>Unsere Leistungen im Raum Darmstadt</h2><div class="cards">{svc_cards}</div></section>
-<section class="alt"><div class="wrap"><h2>So läuft ein Einsatz ab</h2>
+<div class="trust"><div class="wrap">
+<div><i>€</i>Festpreis vorab</div><div><i>24</i>Rund um die Uhr erreichbar</div><div><i>✓</i>Zerstörungsfrei, wo möglich</div><div><i>§</i>Ordentliche Rechnung</div></div></div>
+<section class="s"><div class="wrap"><p class="eyebrow">Leistungen</p><h2>Hilfe rund um Tür und Schloss in Darmstadt</h2><div class="cards">{svc_cards}</div></div></section>
+<section class="s alt"><div class="wrap"><p class="eyebrow">Ablauf</p><h2>So läuft ein Einsatz ab</h2>
 <ol class="steps"><li><b>Anrufen:</b> Schildern Sie kurz die Lage und nennen Sie Ihren Standort.</li>
 <li><b>Festpreis hören:</b> Sie erfahren Preis und Anfahrtszeit, bevor Sie zusagen.</li>
 <li><b>Öffnung:</b> Wir öffnen möglichst ohne Schaden an Tür und Schloss.</li>
 <li><b>Rechnung:</b> Sie bezahlen den vereinbarten Preis und erhalten eine ordentliche Rechnung.</li></ol></div></section>
-<section class="wrap"><h2>Wo wir in Darmstadt helfen</h2>
-<p>Wir sind in allen Darmstädter Stadtteilen im Einsatz, zum Beispiel:</p>
+<section class="s"><div class="wrap"><p class="eyebrow">Einsatzgebiet</p><h2>Mobil in Darmstadt &amp; Umgebung</h2>
+<p class="muted">Schlüsseldienst in allen Darmstädter Stadtteilen und im Umland: {E(", ".join(NEARBY))}. Unser Notdienst ist rund um die Uhr erreichbar. Die Anfahrtszeit nennen wir Ihnen am Telefon.</p>
+<div class="panel"><h3>{ICON_PIN}<span>Darmstadt</span></h3>
 <p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
-<p>Auch im Umland sind wir erreichbar: {E(", ".join(NEARBY))}. Alle Orte finden Sie unter <a href="/einsatzgebiet/">Einsatzgebiet</a>.</p></section>
-<section class="alt"><div class="wrap"><h2>Transparenz: Wer wir sind</h2>
-<p>{E(CFG['company'])} hat den Hauptsitz in {E(CFG['hq_city'])} und ist mit mobilen Einsätzen auch im Raum Darmstadt tätig. Wir haben kein Ladengeschäft in Darmstadt und sagen Ihnen das lieber offen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen.</p></div></section>
-<section class="wrap"><h2>Häufige Fragen</h2>{faq_html(FAQ)}</section>
+<p class="chips">{"".join(f'<span>{E(n)}</span>' for n in NEARBY)}</p>
+<p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
+<section class="s alt"><div class="wrap"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
+<p class="muted">{E(CFG['company'])} hat den Hauptsitz in {E(CFG['hq_city'])} und ist mit mobilen Einsätzen auch im Raum Darmstadt tätig. Wir haben kein Ladengeschäft in Darmstadt und sagen Ihnen das lieber offen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen.</p></div></section>
+<section class="s"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
+<div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
 """ + footer()
 add("/", home, "1.0")
 
@@ -206,7 +223,7 @@ for slug, name, short, paras, bullets in SERVICES:
     title = f"{name} Darmstadt | ABA Schlüsseldienst 24h"
     body = head(title, f"{name} in Darmstadt und Umgebung: {short}", f"/{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › {E(name)}</nav>
-<h1>{E(name)} in Darmstadt</h1><p class="lead">{E(short)}</p><p>{tel_btn("btn big")}</p>
+<h1>{E(name)} in <span class="acc">Darmstadt</span></h1><p class="lead">{E(short)}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in paras)}
 <h2>Das gehört dazu</h2><ul class="ticks">{"".join(f"<li>{E(b)}</li>" for b in bullets)}</ul>
 {when}{dar}
@@ -224,7 +241,7 @@ for slug, name, area, intro in DISTRICTS:
     others = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS if d[0] != slug)
     body = head(title, desc, f"/schluesseldienst-{slug}/", locksmith_schema()) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
-<h1>Schlüsseldienst {E(name)}</h1><p class="lead">Notdienst für {E(area)}: Festpreis vorab, Öffnung möglichst ohne Schaden.</p><p>{tel_btn("btn big")}</p>
+<h1>Schlüsseldienst <span class="acc">{E(name)}</span></h1><p class="lead">Notdienst für {E(area)}: Festpreis vorab, Öffnung möglichst ohne Schaden.</p><p>{tel_btn("btn big")}</p>
 <p>{E(intro)}</p>
 <p>Wir sind mobil im Einsatz und nennen Ihnen am Telefon eine verbindliche Anfahrtszeit für {E(name)}. Hauptsitz unseres Unternehmens ist {E(CFG['hq_city'])}; ein Ladengeschäft in {E(name)} gibt es nicht.</p>
 <h2>Leistungen in {E(name)}</h2><ul>{svc}</ul>
@@ -234,7 +251,7 @@ for slug, name, area, intro in DISTRICTS:
 # ---------- Einsatzgebiet ----------
 body = head("Einsatzgebiet Darmstadt und Umgebung | ABA Schlüsseldienst", "Alle Stadtteile und Orte, in denen wir als Schlüsseldienst im Raum Darmstadt im Einsatz sind.", "/einsatzgebiet/", locksmith_schema()) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › Einsatzgebiet</nav>
-<h1>Einsatzgebiet: Darmstadt und Umgebung</h1>
+<h1>Einsatzgebiet: <span class="acc">Darmstadt</span> und Umgebung</h1>
 <p class="lead">Wir sind mobil in ganz Darmstadt und im Umland im Einsatz.</p>
 <h2>Stadtteile</h2><p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
 <h2>Umland</h2><p>{E(", ".join(NEARBY))}</p>
@@ -266,7 +283,7 @@ items = "".join(f'<li><a href="/ratgeber/{p["slug"]}/"><b>{E(p["title"])}</b></a
 body = head("Ratgeber Schlüsseldienst Darmstadt: Tipps zu Türöffnung & Einbruchschutz",
             "Ratgeber für Darmstadt: Tipps zu Türöffnung, Schlosswechsel, Einbruchschutz, Autoschlüssel und Kosten.", "/ratgeber/", locksmith_schema()) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › Ratgeber</nav>
-<h1>Ratgeber Schlüsseldienst Darmstadt</h1><p class="lead">Praktische Tipps für Darmstadt und Umgebung.</p><ul class="posts">{items}</ul></main>""" + footer()
+<h1>Ratgeber Schlüsseldienst <span class="acc">Darmstadt</span></h1><p class="lead">Praktische Tipps für Darmstadt und Umgebung.</p><ul class="posts">{items}</ul></main>""" + footer()
 add("/ratgeber/", body, "0.8")
 
 for p in POSTS:
