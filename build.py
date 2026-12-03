@@ -83,7 +83,7 @@ def head(title, desc, path, extra_schema="", noindex=False):
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{url}">{robots}
@@ -113,6 +113,8 @@ def footer():
 </div>
 <div class="wrap fbottom"><p>© {datetime.date.today().year} {E(CFG['brand'])} Darmstadt · Alle Rechte vorbehalten.</p><p>Partner: Marketing Agentur</p></div></footer>
 <a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">{ICON_PHONE}</a>
+<noscript><style>.fab{{opacity:1!important;pointer-events:auto!important;transform:none!important}}</style></noscript>
+<script>(function(){{var f=document.querySelector(".fab");if(!f)return;function u(){{f.classList.toggle("show",window.scrollY>420)}}u();window.addEventListener("scroll",u,{{passive:true}})}})()</script>
 </body></html>"""
 
 def locksmith_schema():
