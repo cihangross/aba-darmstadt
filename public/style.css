@@ -99,7 +99,7 @@ details p{margin:10px 0 2px;color:var(--muted)}
 .posts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:12px 0}
 
 /* Footer */
-footer{background:#04070c;border-top:1px solid var(--line);color:var(--muted);padding:40px 0 96px;font-size:.93rem}
+footer{background:#04070c;border-top:1px solid var(--line);color:var(--muted);padding:0 0 96px;font-size:.97rem}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--amber)}
 footer strong{color:var(--text)}
@@ -115,3 +115,14 @@ footer li{margin:4px 0}
 .btn,.article a.btn,.cta a.btn{color:#1a1205}
 .btn.ghost,.article a.btn.ghost{color:var(--text)}
 .logo-img{width:46px;height:46px;border-radius:50%;background:#fff;flex:none;box-shadow:0 6px 20px rgba(0,0,0,.45);object-fit:cover}
+
+.fgrid{display:grid;gap:36px;padding-top:46px;padding-bottom:26px}
+@media(min-width:900px){.fgrid{grid-template-columns:1.1fr 1.5fr .8fr}}
+footer h3{color:var(--text);font-size:1.15rem;margin:0 0 14px}
+.cols2{columns:2;column-gap:28px}
+.cols2 li{break-inside:avoid;margin:8px 0}
+.fl{display:inline-flex;gap:10px;align-items:center;color:var(--muted);margin:6px 0;font-size:1.05rem}
+.fl svg{color:var(--amber)}
+footer .small{font-size:.88rem;margin-top:16px}
+.fbottom{border-top:1px solid var(--line);padding-top:22px;font-size:.88rem}
+.fbottom p{margin:6px 0}

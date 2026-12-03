@@ -62,6 +62,7 @@ DISTRICTS = [
 ]
 
 NEARBY = ["Griesheim", "Weiterstadt", "Pfungstadt", "Roßdorf", "Mühltal", "Seeheim-Jugenheim", "Ober-Ramstadt", "Messel"]
+AREAS_ALL = NEARBY + ["Bickenbach", "Alsbach-Hähnlein", "Modautal", "Erzhausen", "Egelsbach", "Langen", "Büttelborn", "Groß-Gerau", "Riedstadt", "Gernsheim", "Dieburg", "Groß-Zimmern", "Reinheim", "Babenhausen", "Mörfelden-Walldorf", "Rüsselsheim", "Zwingenberg", "Bensheim", "Heppenheim"]
 
 FAQ = [
     ("Wie schnell können Sie in Darmstadt sein?", "Die Anfahrtszeit hängt von Ihrem Standort und der aktuellen Auslastung ab. Wir nennen Ihnen am Telefon eine verbindliche Zeit, bevor Sie sich entscheiden."),
@@ -101,20 +102,23 @@ def header():
 <a class="btn sm" href="tel:{TEL}">{ICON_PHONE}<span>Anrufen</span></a></div></header>"""
 
 def footer():
-    svc = "".join(f'<li><a href="/{s[0]}/">{E(s[1])}</a></li>' for s in SERVICES)
-    dist = "".join(f'<li><a href="/schluesseldienst-{d[0]}/">Schlüsseldienst {E(d[1])}</a></li>' for d in DISTRICTS)
-    return f"""<footer><div class="wrap grid3">
-<div><strong>{E(CFG['company'])}</strong><p>Hauptsitz: {E(CFG['hq_address'])}<br>Mobiler Einsatz im Raum Darmstadt<br>Notdienst 24/7: <a href="tel:{TEL}">{E(PHONE)}</a></p></div>
-<div><strong>Leistungen</strong><ul>{svc}</ul></div>
-<div><strong>Einsatzorte</strong><ul>{dist}</ul><p><a href="/ratgeber/">Ratgeber</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p></div>
-</div></footer>
+    dist = "".join(f'<li><a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a></li>' for d in DISTRICTS)
+    towns = "".join(f"<li>{E(n)}</li>" for n in AREAS_ALL)
+    return f"""<footer><div class="wrap fgrid">
+<div><h3>{E(CFG['brand'])} – Darmstadt</h3>
+<p><a class="fl" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a><br><a class="fl" href="mailto:{E(CFG['email'])}">{ICON_MAIL}<span>{E(CFG['email'])}</span></a></p>
+<p class="small">Mobiler Einsatz im Raum Darmstadt<br>Hauptsitz: {E(CFG['hq_address'])}</p></div>
+<div><h3>Einzugsgebiete</h3><ul class="cols2"><li><a href="/einsatzgebiet/">Darmstadt</a></li>{dist}{towns}</ul></div>
+<div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="/agb/">AGB</a></li></ul></div>
+</div>
+<div class="wrap fbottom"><p>© {datetime.date.today().year} {E(CFG['brand'])} Darmstadt · Alle Rechte vorbehalten.</p><p>Partner: Marketing Agentur</p></div></footer>
 <a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">{ICON_PHONE}</a>
 </body></html>"""
 
 def locksmith_schema():
     d = {"@context": "https://schema.org", "@type": "Locksmith", "name": CFG["brand"] + " Darmstadt",
          "url": DOMAIN + "/", "logo": DOMAIN + "/logo.png", "image": DOMAIN + "/og.png", "telephone": TEL, "email": CFG["email"],
-         "areaServed": [{"@type": "City", "name": "Darmstadt"}] + [{"@type": "City", "name": n} for n in NEARBY],
+         "areaServed": [{"@type": "City", "name": "Darmstadt"}] + [{"@type": "City", "name": n} for n in AREAS_ALL],
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
               "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
               "opens": "00:00", "closes": "23:59"}],
@@ -254,7 +258,7 @@ body = head("Einsatzgebiet Darmstadt und Umgebung | ABA Schlüsseldienst", "Alle
 <h1>Einsatzgebiet: <span class="acc">Darmstadt</span> und Umgebung</h1>
 <p class="lead">Wir sind mobil in ganz Darmstadt und im Umland im Einsatz.</p>
 <h2>Stadtteile</h2><p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
-<h2>Umland</h2><p>{E(", ".join(NEARBY))}</p>
+<h2>Umland</h2><p class="chips">{"".join(f"<span>{E(n)}</span>" for n in AREAS_ALL)}</p>
 <p>Nicht dabei? Rufen Sie uns an, wir klären am Telefon, ob und wann wir bei Ihnen sein können: {tel_btn("btn")}</p></main>""" + footer()
 add("/einsatzgebiet/", body, "0.8")
 
@@ -333,6 +337,11 @@ body = head("Datenschutzerklärung", "Datenschutzerklärung", "/datenschutz/", n
 <main class="wrap article"><h1>Datenschutzerklärung</h1>
 <p><b>[TODO: Datenschutzerklärung der Hauptseite übernehmen und anpassen. Diese Seite setzt keine Cookies und lädt keine externen Dienste.]</b></p></main>""" + footer()
 add("/datenschutz/", body, index=False)
+
+body = head("Allgemeine Geschäftsbedingungen", "AGB", "/agb/", noindex=True) + header() + """
+<main class="wrap article"><h1>AGB</h1>
+<p><b>[TODO: AGB der Hauptseite übernehmen und anpassen.]</b></p></main>""" + footer()
+add("/agb/", body, index=False)
 
 # ---------- 404 ----------
 add("/404.html", head("Seite nicht gefunden", "Seite nicht gefunden", "/404.html", noindex=True) + header() +
