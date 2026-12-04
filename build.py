@@ -50,6 +50,7 @@ SERVICES = [
 ]
 
 from extras import NEW_SERVICES, EXTRA
+from service_long import L as SLONG
 SERVICES += NEW_SERVICES
 
 DISTRICTS = [
@@ -240,6 +241,17 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 """ + footer()
 add("/", home, "1.0")
 
+def slong_html(secs):
+    out = ""
+    for h, parts in secs:
+        out += f"<h2>{E(h)}</h2>"
+        for p in parts:
+            if isinstance(p, list):
+                out += '<ul class="ticks">' + "".join(f"<li>{E(i)}</li>" for i in p) + "</ul>"
+            else:
+                out += f"<p>{E(p)}</p>"
+    return out
+
 # ---------- Leistungsseiten ----------
 for slug, name, short, paras, bullets in SERVICES:
     ex = EXTRA.get(slug, {})
@@ -267,6 +279,8 @@ for slug, name, short, paras, bullets in SERVICES:
 {"".join(f"<p>{E(p)}</p>" for p in paras)}
 <h2>Das gehört dazu</h2><ul class="ticks">{"".join(f"<li>{E(b)}</li>" for b in bullets)}</ul>
 {when}{dar}
+{slong_html(SLONG.get(slug, []))}
+<div class="cta-box"><b>Jetzt Klarheit statt Warten</b><p>Ein Anruf genügt: Sie erfahren Preis und Ankunftszeit, bevor wir losfahren. Anfahrt 19,-&nbsp;€, zerstörungsfrei wo möglich.</p>{tel_btn("btn big")}</div>
 <h2>So läuft es ab</h2><ol class="steps"><li>Sie rufen an und schildern die Lage.</li><li>Sie erfahren den Festpreis und die Anfahrtszeit.</li><li>Wir erledigen die Arbeit möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung.</li></ol>
 {faq_block}
 <h2>Einsatzorte</h2><p>{E(name)} bieten wir in ganz Darmstadt an, unter anderem in {E(", ".join(d[1] for d in DISTRICTS))} sowie in {E(", ".join(NEARBY[:4]))} und weiteren Orten.</p>
