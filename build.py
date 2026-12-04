@@ -125,6 +125,7 @@ def footer():
 <div><h3>Einzugsgebiete</h3><ul class="cols2"><li><a href="/einsatzgebiet/">Darmstadt</a></li>{dist}{towns}</ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="/agb/">AGB</a></li></ul></div>
 </div>
+<div class="wrap partners"><h3>Unsere Zulieferer</h3><div class="plogos">{"".join(f'<span><img src="/partner/{k}.png" alt="{n}" height="40"></span>' for k, n in [("abus","ABUS"),("dom","DOM Sicherheitstechnik"),("wilka","WILKA Schließtechnik"),("winkhaus","Winkhaus"),("ikon","ZI IKON"),("bks","BKS"),("evva","EVVA")])}</div></div>
 <div class="wrap fbottom"><p>© {datetime.date.today().year} {E(CFG['brand'])} Darmstadt · Alle Rechte vorbehalten.</p><p>Partner: Marketing Agentur</p></div></footer>
 <a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">{ICON_PHONE}</a>
 <noscript><style>.fab{{opacity:1!important;pointer-events:auto!important;transform:none!important}}</style></noscript>
@@ -465,6 +466,7 @@ for path, content in pages.items():
 shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
 for _f in ("logo.png", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png"):
     shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
+shutil.copytree(os.path.join(ROOT, "assets", "partner"), os.path.join(OUT, "partner"), dirs_exist_ok=True)
 shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
