@@ -92,6 +92,9 @@ def fit_desc(d):
 def tel_btn(cls="btn"):
     return f'<a class="{cls}" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a>'
 
+import hashlib
+CSSV = hashlib.md5(open(os.path.join(ROOT, 'assets', 'style.css'), 'rb').read()).hexdigest()[:8]
+
 def head(title, desc, path, extra_schema="", noindex=False):
     url = DOMAIN + path
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
@@ -103,7 +106,7 @@ def head(title, desc, path, extra_schema="", noindex=False):
 <link rel="canonical" href="{url}">{robots}
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website"><meta property="og:image" content="{DOMAIN}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b3d6b"><meta property="og:url" content="{url}"><meta property="og:locale" content="de_DE">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={CSSV}">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 {extra_schema}{crumbs(path)}
 </head><body>"""
