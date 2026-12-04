@@ -198,3 +198,12 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .vis .art.photo:after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(180deg,transparent 55%,rgba(5,8,14,.85));pointer-events:none}
 
 .trust .wrap{grid-template-columns:1fr 1fr}.trust div{align-items:flex-start;line-height:1.35;font-size:.95rem}@media(min-width:900px){.trust .wrap{grid-template-columns:repeat(3,1fr)}}
+
+/* Trust-Karten */
+.trust .wrap.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:22px;padding-bottom:22px}
+.tcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px;min-width:0;font-weight:400}
+.tcard .ti{width:42px;height:42px;border-radius:13px;background:rgba(246,183,60,.12);border:1px solid rgba(246,183,60,.35);color:var(--amber);display:grid;place-items:center;margin-bottom:8px}
+.tcard b{font-size:1.02rem;line-height:1.25;color:var(--text)}
+.tcard small{color:var(--muted);font-size:.84rem;line-height:1.4}
+@media(min-width:900px){.trust .wrap.tgrid{grid-template-columns:repeat(6,1fr)}}
+.trust .wrap.tgrid{align-items:stretch}.trust .tcard{height:auto}

@@ -189,6 +189,18 @@ def add(path, html_text, prio="0.7", index=True):
     if index:
         sitemap.append((path, prio))
 
+def _ti(p):
+    return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+TRUST_ITEMS = [
+    (_ti('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>'), "Zerstörungsfrei", "Beschädigungsfreie bzw. zerstörungsfreie Türöffnung"),
+    (_ti('<path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h10M4 14h10"/>'), "Top Preis-Leistung", "Seriöse Preise, PayPal-Zahlung möglich"),
+    (_ti('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'), "In 20 Min. vor Ort", "Schnelle Hilfe innerhalb 20 min"),
+    (_ti('<path d="M5 17h14M3 11l2-5h14l2 5v6H3z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/>'), "Anfahrt 19,-&nbsp;€", "Transparente Anfahrtskosten"),
+    (_ti('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'), "Seit 1995", "Familienbetrieb mit Erfahrung"),
+    (_ti('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>'), "Polizei &amp; Behörden", "Wir arbeiten auch für die Polizei &amp; Behörden"),
+]
+TRUST = "".join(f'<div class="tcard"><span class="ti">{ic}</span><b>{t}</b><small>{d}</small></div>' for ic, t, d in TRUST_ITEMS)
+
 # ---------- Startseite ----------
 svc_cards = "".join(f'<a class="card" href="/{x[0]}/"><h3>{E(x[1])}</h3><p>{E(x[2])}</p><span class="more">Mehr erfahren →</span></a>' for x in SERVICES)
 MAIL = f'mailto:{CFG["email"]}?subject=Anfrage%20Schl%C3%BCsseldienst%20Darmstadt'
@@ -205,8 +217,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <div class="vis"><div class="art photo"><img src="/hero-team.jpg" alt="ABA Schlüsseldienst Mitarbeiter im Lager" width="720" height="1080" fetchpriority="high"></div>
 <div class="stats"><div class="stat"><b>24/7</b><span>Notdienst</span></div><div class="stat"><b>Festpreis</b><span>vorab am Telefon</span></div><div class="stat"><b>Schonend</b><span>möglichst ohne Schaden</span></div></div></div>
 </div></section>
-<div class="trust"><div class="wrap">
-<div><i>✓</i>Beschädigungsfreie bzw. zerstörungsfreie Türöffnung</div><div><i>€</i>Seriöse Preise mit TOP Preis-Leistung (PayPal-Zahlung möglich)</div><div><i>⏱</i>Schnelle Hilfe: innerhalb 20 min vor Ort</div><div><i>€</i>Anfahrtskosten 19,- €</div><div><i>★</i>Familienbetrieb seit 1995</div><div><i>§</i>Wir arbeiten auch für die Polizei &amp; Behörden</div></div></div></div>
+<div class="trust"><div class="wrap tgrid">{TRUST}</div></div></div></div>
 <section class="s"><div class="wrap"><p class="eyebrow">Leistungen</p><h2>Hilfe rund um Tür und Schloss in Darmstadt</h2><div class="cards">{svc_cards}</div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">Ablauf</p><h2>So läuft ein Einsatz ab</h2>
 <ol class="steps"><li><b>Anrufen:</b> Schildern Sie kurz die Lage und nennen Sie Ihren Standort.</li>
