@@ -424,42 +424,26 @@ IMP = f"""
 body = head("Impressum", "Impressum", "/impressum/", noindex=True) + header() + IMP + footer()
 add("/impressum/", body, index=False)
 
-DS = f"""
-<main class="wrap article"><h1>Datenschutzerklärung</h1>
-<h2>1. Verantwortlicher</h2>
-<p>{E(CFG['company'])}<br>Standort Darmstadt: {E(CFG['dar_street'])}, {E(CFG['dar_zip'])} {E(CFG['dar_city'])}<br>Sitz: {E(CFG['hq_street'])}, {E(CFG['hq_zip'])} {E(CFG['hq_city'])}<br>Telefon: {E(PHONE)}<br>E-Mail: {E(CFG['email'])}</p>
-<h2>2. Allgemeine Hinweise</h2>
-<p>Der Schutz Ihrer personenbezogenen Daten ist uns ein wichtiges Anliegen. Wir verarbeiten Ihre Daten daher ausschließlich auf Grundlage der gesetzlichen Bestimmungen (DSGVO, BDSG). In dieser Datenschutzerklärung informieren wir Sie über die wichtigsten Aspekte der Datenverarbeitung im Rahmen unserer Website.</p>
-<h2>3. Arten der verarbeiteten Daten</h2>
-<p>Wir verarbeiten folgende personenbezogene Daten:</p>
-<ul><li>Bestandsdaten (z. B. Name, Adresse)</li><li>Kontaktdaten (z. B. E-Mail, Telefonnummer)</li><li>Inhaltsdaten (z. B. Texteingaben, Fotos)</li><li>Nutzungsdaten (z. B. besuchte Webseiten, Zugriffszeiten)</li><li>Meta-/Kommunikationsdaten (z. B. Geräte-Informationen, IP-Adressen)</li></ul>
-<h2>4. Zweck der Datenverarbeitung</h2>
-<p>Die Verarbeitung Ihrer personenbezogenen Daten erfolgt zu folgenden Zwecken:</p>
-<ul><li>Bereitstellung unserer Website und Optimierung der Nutzererfahrung</li><li>Beantwortung von Kontaktanfragen und Kommunikation mit Nutzern</li><li>Erfüllung von Vertragsleistungen und Kundenservice</li><li>Marketing, Werbung und Reichweitenmessung (nur mit Ihrer Einwilligung)</li><li>Sicherheitsmaßnahmen und Missbrauchsprävention</li></ul>
-<h2>5. Rechtsgrundlagen der Verarbeitung</h2>
-<p>Die Verarbeitung erfolgt auf Basis folgender Rechtsgrundlagen gemäß Art. 6 DSGVO:</p>
-<ul><li>Art. 6 Abs. 1 lit. a DSGVO: Verarbeitung auf Grundlage Ihrer Einwilligung.</li><li>Art. 6 Abs. 1 lit. b DSGVO: Verarbeitung zur Erfüllung eines Vertrags oder vorvertraglicher Maßnahmen.</li><li>Art. 6 Abs. 1 lit. c DSGVO: Verarbeitung zur Erfüllung einer rechtlichen Verpflichtung.</li><li>Art. 6 Abs. 1 lit. f DSGVO: Verarbeitung zur Wahrung berechtigter Interessen (z. B. Sicherheit, Funktionalität).</li></ul>
-<h2>6. Telefon- und E-Mail-Kontakt</h2>
-<p>Wenn Sie uns per E-Mail oder Telefon kontaktieren, werden Ihre angegebenen Daten (Name, Telefon, Adresse, Anliegen) zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht an Dritte weiter. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen bzw. Vertragserfüllung) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen).</p>
-<h2>7. Speicherdauer</h2>
-<p>Wir speichern personenbezogene Daten nur so lange, wie dies für die Erreichung der genannten Zwecke erforderlich ist oder wie es gesetzliche Aufbewahrungsfristen vorsehen (z. B. handels- und steuerrechtliche Aufbewahrungspflichten). Sind die Daten für die vorgesehenen Zwecke nicht mehr erforderlich und bestehen keine gesetzlichen Aufbewahrungsfristen, werden sie gelöscht.</p>
-<h2>8. Weitergabe von Daten</h2>
-<p>Eine Übermittlung Ihrer personenbezogenen Daten an Dritte findet nur statt, wenn:</p>
-<ul><li>Sie ausdrücklich eingewilligt haben (Art. 6 Abs. 1 lit. a DSGVO),</li><li>dies zur Erfüllung eines Vertrags erforderlich ist (Art. 6 Abs. 1 lit. b DSGVO),</li><li>eine gesetzliche Verpflichtung besteht (Art. 6 Abs. 1 lit. c DSGVO),</li><li>berechtigte Interessen unsererseits vorliegen und Ihre Interessen nicht überwiegen (Art. 6 Abs. 1 lit. f DSGVO).</li></ul>
-<h2>9. Betroffenenrechte</h2>
-<p>Sie haben das Recht:</p>
-<ul><li>gemäß Art. 15 DSGVO Auskunft über Ihre bei uns gespeicherten Daten zu verlangen,</li><li>gemäß Art. 16 DSGVO unverzüglich die Berichtigung unrichtiger Daten zu verlangen,</li><li>gemäß Art. 17 DSGVO die Löschung Ihrer Daten zu verlangen („Recht auf Vergessenwerden“),</li><li>gemäß Art. 18 DSGVO die Einschränkung der Verarbeitung zu verlangen,</li><li>gemäß Art. 20 DSGVO Ihre Daten in einem strukturierten, gängigen Format zu erhalten (Datenportabilität),</li><li>gemäß Art. 21 DSGVO Widerspruch gegen die Verarbeitung einzulegen,</li><li>gemäß Art. 7 Abs. 3 DSGVO Ihre einmal erteilte Einwilligung jederzeit zu widerrufen.</li></ul>
-<p>Um diese Rechte auszuüben, kontaktieren Sie uns bitte unter den oben genannten Kontaktdaten.</p>
-<h2>10. Beschwerderecht bei der Aufsichtsbehörde</h2>
-<p>Sie haben das Recht, sich jederzeit bei einer Datenschutz-Aufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren. Zuständig ist die Aufsichtsbehörde Ihres üblichen Aufenthaltsortes oder unseres Firmensitzes. Für unseren Sitz in Karlsruhe: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart. Für Hessen: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Gustav-Stresemann-Ring 1, 65189 Wiesbaden.</p>
-<h2>11. Hosting und Server-Logfiles</h2>
-<p>Unsere Website wird bei Vercel gehostet (Vercel Inc., USA). Beim Aufruf der Seite verarbeitet der Hoster technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit sowie die aufgerufene Seite in Server-Logfiles, um die Seite auszuliefern und die Sicherheit zu gewährleisten. Die Verarbeitung erfolgt im Auftrag (Art. 28 DSGVO). Bei Übermittlungen in die USA stützen wir uns auf die vom Anbieter bereitgestellten Garantien (z. B. Standardvertragsklauseln beziehungsweise Zertifizierung nach dem EU-US Data Privacy Framework). Weitere Informationen finden Sie in der Datenschutzerklärung von Vercel. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. <b>[TODO: Auftragsverarbeitungsvertrag mit Vercel prüfen]</b></p>
-<h2>12. SSL-Verschlüsselung</h2>
-<p>Diese Website nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte eine SSL-Verschlüsselung. Sie erkennen eine verschlüsselte Verbindung daran, dass die Adresszeile des Browsers von „http://“ auf „https://“ wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.</p>
-<h2>13. Cookies und Tracking</h2>
-<p>Diese Website setzt keine Cookies und verwendet keine Analyse- oder Werbedienste. Eingebundene Schriften und Bilder werden von unserem eigenen Server geladen.</p>
-<h2>14. Änderungen der Datenschutzerklärung</h2>
-<p>Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie stets den aktuellen rechtlichen Anforderungen entspricht oder um Änderungen unserer Leistungen in der Datenschutzerklärung umzusetzen. Für Ihren erneuten Besuch gilt die jeweils aktuelle Datenschutzerklärung.</p></main>"""
+from datenschutz_content import DS as _DSC
+def _ds_html():
+    out = '<main class="wrap article"><h1>Datenschutzerklärung</h1>'
+    for h, parts in _DSC:
+        out += f"<h2>{E(h)}</h2>"
+        for p in parts:
+            if isinstance(p, tuple):
+                out += f"<h3>{E(p[1])}</h3>"
+            elif isinstance(p, list):
+                out += "<ul>" + "".join(f"<li>{E(i)}</li>" for i in p) + "</ul>"
+            elif p == "@VERANTWORTLICHER":
+                out += (f"<p>{E(CFG['company'])}<br>{E(CFG['hq_street'])}<br>{E(CFG['hq_zip'])} {E(CFG['hq_city'])}<br>Deutschland<br>"
+                        f"Tel.: {E(PHONE)}<br>E-Mail: {E(CFG['email'])}</p>"
+                        f"<p>Standort Darmstadt: {E(CFG['dar_address'])}</p>")
+            elif p == "@TODO_VERCEL":
+                out += "<p><b>[TODO: Auftragsverarbeitungsvertrag mit Vercel abschließen und prüfen]</b></p>"
+            else:
+                out += f"<p>{E(p)}</p>"
+    return out + "</main>"
+DS = _ds_html()
 body = head("Datenschutzerklärung", "Datenschutzerklärung", "/datenschutz/", noindex=True) + header() + DS + footer()
 add("/datenschutz/", body, index=False)
 
