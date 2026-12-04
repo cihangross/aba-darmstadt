@@ -25,6 +25,8 @@ SECTIONS = [
   "Woran Sie einen fairen Anbieter erkennen und wie Sie Abzocke vermeiden, lesen Sie in unserem Ratgeber zu den Kosten."]),
  ("Auch nachts, am Wochenende und an Feiertagen", [
   "Unser Notdienst ist rund um die Uhr erreichbar. Wenn Sie nachts im Treppenhaus stehen, in Hausschuhen oder mit Kind auf dem Arm, bleiben Sie ruhig: Rufen Sie an, wir nennen Preis und Ankunftszeit und kommen, so schnell es die Lage zulässt. Die Anfahrt dauert in der Regel rund 20 Minuten, je nach Standort und Auslastung."]),
+ ("Wenn Sie nicht allein ausgesperrt sind", [
+  "Stehen Kinder, ältere Angehörige oder Haustiere mit vor der Tür oder sind sie noch in der Wohnung, sagen Sie uns das gleich am Telefon. Dann planen wir den Einsatz entsprechend und nennen Ihnen eine ehrliche Zeit. Ist jemand hilflos in der Wohnung, rufen Sie zusätzlich den Notruf 112."]),
  ("Danach: Damit es nicht noch einmal passiert", [
   "Wenn Ihnen das öfter passiert, gibt es einfache Lösungen: ein Ersatzschlüssel bei einer Vertrauensperson, ein Schlüsselsafe oder ein Zylinder, der sich auch bei steckendem Schlüssel von außen bedienen lässt. Wir beraten Sie gern, ohne Ihnen etwas aufzudrängen."]),
 ]

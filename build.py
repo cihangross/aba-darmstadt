@@ -81,6 +81,18 @@ from more import MORE
 POSTS = POSTS + POSTS2 + POSTS3
 from topics import TOPICS
 import landing as LD
+from landings_a import LA
+from landings_b import LB
+LANDS = [dict(slug=LD.SLUG, svc="tueroeffnung", crumb="Tür zugefallen", title=LD.TITLE, desc=LD.DESC, h1=LD.H1, lead=LD.LEAD, sections=LD.SECTIONS, faq=LD.FAQ)] + LA + LB
+from landings_c import X as _LX, X2 as _LX2, X3 as _LX3
+for _d in LA + LB:
+    if _d["slug"] in _LX:
+        _d["sections"] = _d["sections"][:-1] + _LX[_d["slug"]] + _d["sections"][-1:]
+    if _d["slug"] in _LX3:
+        _d["sections"] = _d["sections"][:-1] + [_LX3[_d["slug"]]] + _d["sections"][-1:]
+    if _d["slug"] in _LX2:
+        _d["sections"] = _d["sections"][:-1] + [_LX2[_d["slug"]]] + _d["sections"][-1:]
+LAND_BY_PATH = {f"/{d['slug']}/": d for d in LANDS}
 from deepen import DEEPEN
 from towns_a import T as _TA
 from towns_b import T as _TB
@@ -177,7 +189,7 @@ NAMES.update({f"/schluesseldienst-{d[0]}/": d[1] for d in DISTRICTS})
 NAMES.update({f"/schluesseldienst-{k}/": v[0] for k, v in TOWNS.items()})
 NAMES.update({f"/ratgeber/{p['slug']}/": p["title"] for p in POSTS})
 NAMES.update({f"/darmstadt/{t['slug']}/": t["title"] for t in TOPICS})
-NAMES.update({f"/{LD.SLUG}/": "Tür zugefallen Darmstadt"})
+NAMES.update({f"/{d['slug']}/": d["crumb"] for d in LANDS})
 NAMES.update({"/einsatzgebiet/": "Einsatzgebiet", "/ratgeber/": "Ratgeber", "/kontakt/": "Kontakt"})
 SVC_NAME = {x[0]: x[1] for x in SERVICES}
 
@@ -188,6 +200,9 @@ def crumbs(path):
             items.append(("Einsatzgebiet", DOMAIN + "/einsatzgebiet/"))
         elif path.startswith("/ratgeber/") and path != "/ratgeber/":
             items.append(("Ratgeber", DOMAIN + "/ratgeber/"))
+        elif path in LAND_BY_PATH:
+            _sv = LAND_BY_PATH[path]["svc"]
+            items.append((SVC_NAME[_sv], DOMAIN + f"/{_sv}/"))
         elif path.startswith("/darmstadt/"):
             t = next(t for t in TOPICS if f"/darmstadt/{t['slug']}/" == path)
             items.append((SVC_NAME[t["svc"]], DOMAIN + f"/{t['svc']}/"))
@@ -260,6 +275,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
 <div class="who-t"><p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div><div class="vis who-v"><div class="art photo"><picture><source type="image/webp" srcset="/team-640.webp 640w, /team-1000.webp 1000w" sizes="(max-width:900px) calc(100vw - 80px), 480px"><img src="/team.jpg" alt="Das Team von ABA Schlüsseldienst" width="1000" height="655" loading="lazy" decoding="async"></picture></div></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
 <div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
+<section class="s"><div class="wrap"><p class="eyebrow">Soforthilfe</p><h2>Häufige Notfälle in Darmstadt</h2><p class="plinks">{"".join(f'<a href="/{q["slug"]}/">{E(q["crumb"])}</a>' for q in LANDS)}</p></div></section>
 """ + footer()
 add("/", home, "1.0")
 
@@ -281,8 +297,9 @@ for slug, name, short, paras, bullets in SERVICES:
     rel = ""
     if related:
         rel = "<h2>Mehr zum Thema</h2><ul>" + "".join(f'<li><a href="/ratgeber/{p["slug"]}/">{E(p["title"])}</a></li>' for p in related) + "</ul>"
-    if slug == "tueroeffnung":
-        rel = '<h2>Notfall</h2><ul><li><a href="/tuer-zugefallen-darmstadt/">Tür zugefallen in Darmstadt: Notöffnung 24h</a></li></ul>' + rel
+    _ll = [q for q in LANDS if q["svc"] == slug]
+    if _ll:
+        rel = "<h2>Soforthilfe in Darmstadt</h2><ul>" + "".join(f'<li><a href="/{q["slug"]}/">{E(q["h1"])}</a></li>' for q in _ll) + "</ul>" + rel
     tl = [t for t in TOPICS if t["svc"] == slug]
     if tl:
         rel += "<h2>Darmstadt: weitere Hilfe</h2><ul>" + "".join(f'<li><a href="/darmstadt/{t["slug"]}/">{E(t["title"])}</a></li>' for t in tl) + "</ul>"
@@ -429,28 +446,37 @@ for p in POSTS:
     add(f"/ratgeber/{p['slug']}/", body, "0.7")
 
 
-# ---------- Notfall-Landingpage: Tür zugefallen ----------
-def _ld_page():
+# ---------- Landingpages (Suchanfragen mit Handlungsabsicht) ----------
+def _ld_page(d):
     secs = ""
-    for h, ps in LD.SECTIONS:
+    for h, ps in d["sections"]:
         secs += f"<h2>{E(h)}</h2>"
         for p in ps:
             secs += ("<ul>" + "".join(f"<li>{E(x)}</li>" for x in p) + "</ul>") if isinstance(p, list) else f"<p>{E(p)}</p>"
-    dist = "".join(f'<a href="/schluesseldienst-{d[0]}/">Tür zugefallen {E(d[1])}</a>' for d in DISTRICTS)
+    dist = "".join(f'<a href="/schluesseldienst-{x[0]}/">{E(d["crumb"])} {E(x[1])}</a>' for x in DISTRICTS)
+    svc = next(x for x in SERVICES if x[0] == d["svc"])
+    sib = [q for q in LANDS if q["slug"] != d["slug"]]
+    sib = [q for q in sib if q["svc"] == d["svc"]] + [q for q in sib if q["svc"] != d["svc"]]
+    rg = [p for p in POSTS if p["svc"] == d["svc"]][:2]
+    more = f'<li><a href="/{svc[0]}/">{E(svc[1])} in Darmstadt</a></li>'
+    more += "".join(f'<li><a href="/{q["slug"]}/">{E(q["h1"])}</a></li>' for q in sib[:3])
+    more += "".join(f'<li><a href="/ratgeber/{p["slug"]}/">{E(p["title"])}</a></li>' for p in rg)
+    more += '<li><a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Schlüsseldienst-Kosten: Abzocke erkennen</a></li>'
     svc_schema = '<script type="application/ld+json">' + json.dumps({
-        "@context": "https://schema.org", "@type": "Service", "name": "Türöffnung bei zugefallener Tür in Darmstadt",
-        "serviceType": "Türöffnung", "description": LD.DESC, "areaServed": {"@type": "City", "name": "Darmstadt"},
+        "@context": "https://schema.org", "@type": "Service", "name": d["h1"], "serviceType": svc[1],
+        "description": d["desc"], "areaServed": {"@type": "City", "name": "Darmstadt"},
         "provider": {"@type": "Locksmith", "name": CFG["brand"], "telephone": TEL, "url": DOMAIN + "/"}}, ensure_ascii=False) + "</script>"
-    schema = locksmith_schema() + svc_schema + faq_schema(LD.FAQ)
-    return head(LD.TITLE, LD.DESC, f"/{LD.SLUG}/", schema) + header() + f"""
-<main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/tueroeffnung/">Türöffnung</a> › Tür zugefallen</nav>
-<h1>{E(LD.H1)}</h1><p class="lead">{E(LD.LEAD)}</p><p>{tel_btn("btn big")}</p>
+    schema = locksmith_schema() + svc_schema + faq_schema(d["faq"])
+    return head(d["title"], d["desc"], f"/{d['slug']}/", schema) + header() + f"""
+<main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/{svc[0]}/">{E(svc[1])}</a> › {E(d["crumb"])}</nav>
+<h1>{E(d["h1"])}</h1><p class="lead">{E(d["lead"])}</p><p>{tel_btn("btn big")}</p>
 {secs}
 <div class="cta-box"><b>Jetzt anrufen, Festpreis hören</b><p>Sie erfahren Preis und Ankunftszeit, bevor wir losfahren. Anfahrt 19,-&nbsp;€, 24 Stunden erreichbar.</p>{tel_btn("btn big")}</div>
-<h2>Häufige Fragen</h2>{faq_html(LD.FAQ)}
-<h2>Tür zugefallen in Ihrem Stadtteil</h2><p>Wir sind in ganz Darmstadt mobil im Einsatz. Wählen Sie Ihren Stadtteil:</p><p class="plinks">{dist}</p>
-<h2>Mehr zum Thema</h2><ul><li><a href="/tueroeffnung/">Türöffnung in Darmstadt</a></li><li><a href="/ratgeber/tuer-zugefallen-darmstadt/">Ratgeber: Tür zugefallen, was Sie vorher wissen sollten</a></li><li><a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Schlüsseldienst-Kosten: Abzocke erkennen</a></li><li><a href="/schluesselnotdienst-24h/">Schlüsselnotdienst 24h</a></li></ul></main>""" + footer()
-add(f"/{LD.SLUG}/", _ld_page(), "0.95")
+<h2>Häufige Fragen</h2>{faq_html(d["faq"])}
+<h2>{E(d["crumb"])} in Ihrem Stadtteil</h2><p>Wir sind in ganz Darmstadt mobil im Einsatz. Wählen Sie Ihren Stadtteil:</p><p class="plinks">{dist}</p>
+<h2>Mehr zum Thema</h2><ul>{more}</ul></main>""" + footer()
+for _d in LANDS:
+    add(f"/{_d['slug']}/", _ld_page(_d), "0.95" if _d["slug"] == LD.SLUG else "0.9")
 
 # ---------- Darmstadt-Themenseiten (nur von Leistungsseiten und untereinander verlinkt) ----------
 for t in TOPICS:
