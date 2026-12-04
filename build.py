@@ -76,8 +76,9 @@ FAQ = [
 
 from posts import POSTS
 from posts2 import POSTS2
+from posts3 import POSTS3
 from more import MORE
-POSTS = POSTS + POSTS2
+POSTS = POSTS + POSTS2 + POSTS3
 from topics import TOPICS
 from deepen import DEEPEN
 from towns_a import T as _TA
