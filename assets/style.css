@@ -242,3 +242,14 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .plogos img{max-width:100%;max-height:44px;width:auto;height:auto;object-fit:contain}
 @media(min-width:640px){.plogos{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:960px){.plogos{grid-template-columns:repeat(7,1fr)}}
+/* Feinschliff Landingpage / Footer */
+.cols2 li{margin:0;padding:0}
+.cols2 li a{display:block;padding:9px 0}
+.lp-ct .lp-ic svg{stroke:var(--amber)}
+.lp-ct .lp-ic.on svg{stroke:#1a1205}
+.lp-ct{box-sizing:border-box;width:100%}
+.lp-form{box-sizing:border-box;width:100%}
+.lp-form h3{margin:0 0 4px;font-size:1.35rem}
+.lp-form .small{margin:14px 0 0;font-size:.88rem}
+.fbottom{display:flex;flex-direction:column;gap:2px}
+.lp-checks li{align-items:flex-start}.lp-checks li span{padding-top:2px;line-height:1.4}
