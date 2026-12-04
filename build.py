@@ -51,7 +51,7 @@ SERVICES = [
 
 from extras import NEW_SERVICES, EXTRA
 from service_long import L as SLONG
-from seo_meta import SVC_META, KW, place_meta
+from seo_meta import SVC_META, KW, place_meta, seo_title
 SERVICES += NEW_SERVICES
 
 DISTRICTS = [
@@ -133,7 +133,7 @@ def footer():
 <div><h3>Einzugsgebiete</h3><ul class="cols2"><li><a href="/einsatzgebiet/">Darmstadt</a></li>{dist}{towns}</ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="/agb/">AGB</a></li></ul></div>
 </div>
-<div class="wrap fbottom"><p>© {datetime.date.today().year} {E(CFG['brand'])} Darmstadt · Alle Rechte vorbehalten.</p><p>Partner: Marketing Agentur</p></div></footer>
+<div class="wrap fbottom"><p>© {datetime.date.today().year} {E(CFG['brand'])} Darmstadt · Alle Rechte vorbehalten.</p><p class="made">Made by <a href="https://marketing.loyalst.de" target="_blank" rel="noopener">LOYALST</a></p></div></footer>
 <a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">{ICON_PHONE}</a>
 <noscript><style>.fab{{opacity:1!important;pointer-events:auto!important;transform:none!important}}</style></noscript>
 <script>(function(){{var f=document.querySelector(".fab");if(!f)return;function u(){{f.classList.toggle("show",window.scrollY>420)}}u();window.addEventListener("scroll",u,{{passive:true}})}})()</script>
@@ -213,7 +213,7 @@ TRUST = "".join(f'<div class="tcard"><span class="ti">{ic}</span><b>{t}</b><smal
 # ---------- Startseite ----------
 svc_cards = "".join(f'<a class="card" href="/{x[0]}/"><h3>{E(x[1])}</h3><p>{E(x[2])}</p><span class="more">Mehr erfahren →</span></a>' for x in SERVICES)
 MAIL = f'mailto:{CFG["email"]}?subject=Anfrage%20Schl%C3%BCsseldienst%20Darmstadt'
-home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | ABA",
+home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
             "Schlüsseldienst Darmstadt: 24h Notdienst, Türöffnung ohne Schaden, Schlosswechsel, Autoöffnung. Festpreis vorab, Anfahrt 19,- €. Familienbetrieb seit 1995.",
             "/", '<link rel="preload" as="image" href="/hero-team.jpg" fetchpriority="high">' + locksmith_schema() + faq_schema(FAQ)) + header() + f"""
 <section class="hero"><div class="wrap hero-grid"><div>
@@ -282,7 +282,7 @@ for slug, name, short, paras, bullets in SERVICES:
     place_links = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(kw)} {E(d[1])}</a>' for d in DISTRICTS) + "".join(f'<a href="/schluesseldienst-{TOWN_SLUG[n]}/">{E(kw)} {E(n)}</a>' for n in AREAS_ALL)
     body = head(title, sdesc, f"/{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › {E(name)}</nav>
-<h1>{E(name)} in <span class="acc">Darmstadt</span></h1><p class="lead">{E(short)}</p><p>{tel_btn("btn big")}</p>
+<h1>{E(name)} in <span class="acc">Darmstadt</span> – Festpreis vorab</h1><p class="lead">{E(short)}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in paras)}
 <h2>Das gehört dazu</h2><ul class="ticks">{"".join(f"<li>{E(b)}</li>" for b in bullets)}</ul>
 {when}{dar}
@@ -307,7 +307,7 @@ for slug, name, area, intro in DISTRICTS:
     schema = locksmith_schema() + faq_schema(c["faq"])
     body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
-<h1>Schlüsseldienst <span class="acc">{E(name)}</span></h1><p class="lead">{E(c["lead"])}</p><p>{tel_btn("btn big")}</p>
+<h1>Schlüsseldienst <span class="acc">{E(name)}</span> – Notdienst 24h</h1><p class="lead">{E(c["lead"])}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in c["intro"])}
 {secs}
 <h2>So läuft Ihr Einsatz in {E(name)}</h2>
@@ -335,7 +335,7 @@ for idx, n in enumerate(AREAS_ALL):
     schema = locksmith_schema() + faq_schema(faqs)
     body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
-<h1>Schlüsseldienst <span class="acc">{E(name)}</span></h1><p class="lead">{E(lead)}</p><p>{tel_btn("btn big")}</p>
+<h1>Schlüsseldienst <span class="acc">{E(name)}</span> – Notdienst 24h</h1><p class="lead">{E(lead)}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in paras)}
 <h2>So läuft Ihr Einsatz in {E(name)}</h2>
 <ol class="steps"><li>Sie rufen an und sagen, wo Sie sind und welche Tür betroffen ist.</li><li>Wir nennen Ihnen den Festpreis und eine ehrliche Anfahrtszeit. Sie entscheiden in Ruhe.</li><li>Wir prüfen kurz Ihre Berechtigung und öffnen möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung und bezahlen erst nach erledigter Arbeit.</li></ol>
@@ -381,8 +381,8 @@ def render_body(parts):
     return out
 
 items = "".join(f'<li><a href="/ratgeber/{p["slug"]}/"><b>{E(p["title"])}</b></a><br>{E(p["desc"])}</li>' for p in POSTS)
-body = head("Ratgeber Schlüsseldienst Darmstadt: Tipps zu Türöffnung & Einbruchschutz",
-            "Ratgeber für Darmstadt: Tipps zu Türöffnung, Schlosswechsel, Einbruchschutz, Autoschlüssel und Kosten.", "/ratgeber/", locksmith_schema()) + header() + f"""
+body = head("Ratgeber Schlüsseldienst Darmstadt | Tipps & Einbruchschutz",
+            "Ratgeber vom Schlüsseldienst für Darmstadt: Tipps zu Türöffnung, Schlosswechsel, Einbruchschutz, Autoschlüssel, Kosten und was die Polizei empfiehlt.", "/ratgeber/", locksmith_schema()) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › Ratgeber</nav>
 <h1>Ratgeber Schlüsseldienst <span class="acc">Darmstadt</span></h1><p class="lead">Praktische Tipps für Darmstadt und Umgebung.</p><ul class="posts">{items}</ul></main>""" + footer()
 add("/ratgeber/", body, "0.8")
@@ -399,7 +399,7 @@ for p in POSTS:
         "author": {"@type": "Organization", "name": CFG["company"]},
         "publisher": {"@type": "Organization", "name": CFG["company"]},
         "mainEntityOfPage": f"{DOMAIN}/ratgeber/{p['slug']}/"}, ensure_ascii=False) + "</script>"
-    body = head(p["title"] + " | ABA Ratgeber", fit_desc(p["desc"]), f"/ratgeber/{p['slug']}/", schema) + header() + f"""
+    body = head(seo_title(p["title"]), fit_desc(p["desc"]), f"/ratgeber/{p['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/ratgeber/">Ratgeber</a></nav>
 <h1>{E(p["title"])}</h1>{render_body(p["body"])}{render_body(DEEPEN.get(p["slug"], []))}{render_body(MORE.get(p["slug"], []))}
 <div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
@@ -416,7 +416,7 @@ for t in TOPICS:
         "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "de", "about": {"@type": "City", "name": "Darmstadt"},
         "author": {"@type": "Organization", "name": CFG["company"]}, "publisher": {"@type": "Organization", "name": CFG["company"]},
         "mainEntityOfPage": f"{DOMAIN}/darmstadt/{t['slug']}/"}, ensure_ascii=False) + "</script>"
-    body = head(t["title"] + " | ABA Darmstadt", fit_desc(t["desc"]), f"/darmstadt/{t['slug']}/", schema) + header() + f"""
+    body = head(seo_title(t["title"]), fit_desc(t["desc"]), f"/darmstadt/{t['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/{svc[0]}/">{E(svc[1])}</a></nav>
 <h1>{E(t["title"])}</h1>{render_body(t["body"])}{render_body(DEEPEN.get(t["slug"], []))}
 <div class="cta"><b>Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a>. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>

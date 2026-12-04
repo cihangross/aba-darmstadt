@@ -47,12 +47,29 @@ def place_meta(name, idx, hook=""):
     """Eindeutige (title, desc) je Ort; Leistungspaar und Vorlage rotieren mit dem Index."""
     a = _K[idx % len(_K)]; b = _K[(idx * 3 + 4) % len(_K)]
     if b == a: b = _K[(idx + 5) % len(_K)]
-    d = _T[idx % len(_T)].format(n=name, a=a, b=b)
-    while len(d) > 158 and ". " in d:
-        d = d.rsplit(". ", 1)[0] + "."
+    d = ""
+    for k in range(len(_T)):
+        c = _T[(idx + k) % len(_T)].format(n=name, a=a, b=b)
+        if 120 <= len(c) <= 158: d = c; break
+    if not d:
+        d = _T[idx % len(_T)].format(n=name, a=a, b=b)
+        while len(d) > 158 and ". " in d: d = d.rsplit(". ", 1)[0] + "."
     if len(d) < 120: d += " Seriös und transparent, ohne versteckte Kosten."
     if hook and len(d) + len(hook) + 1 <= 158: d = f"{d} {hook}"
     t = _TT[idx % len(_TT)].format(n=name, a=a)
     if a == "Schlüsselnotdienst" and "Notdienst" in t.replace("Schlüsselnotdienst", ""): t = f"Schlüsselnotdienst {name} | Festpreis vorab"
     if len(t) > 62: t = f"Schlüsseldienst {name} | Notdienst 24h"
     return t, d
+
+_OVR = {
+ "Einbruchschutz: Was die Polizei empfiehlt und was Sie in Darmstadt tun können": "Einbruchschutz: Das empfiehlt die Polizei | Darmstadt",
+ "Wann wird eingebrochen? Zahlen, Tageszeiten und was daraus für Sie folgt": "Wann wird eingebrochen? Zahlen & Tageszeiten | ABA",
+ "Fenster und Terrassentür sichern: Wo Einbrecher am häufigsten einsteigen": "Fenster & Terrassentür sichern gegen Einbruch | ABA",
+ "Einbruchschutz fördern lassen: KfW, Polizei und was Sie beachten müssen": "Einbruchschutz Förderung: KfW & Polizei | Darmstadt",
+ "Smart Lock und Smart Home: Wie viel Einbruchschutz steckt wirklich drin?": "Smart Lock & Smart Home: Einbruchschutz im Check",
+ "Aufmerksame Nachbarschaft: So schützen Sie sich gemeinsam vor Einbrüchen": "Aufmerksame Nachbarschaft gegen Einbruch | ABA",
+ "Mieter und Einbruchschutz: Was Sie selbst tun dürfen und was nicht": "Mieter & Einbruchschutz: Das ist erlaubt | ABA",
+}
+def seo_title(t):
+    if t in _OVR: return _OVR[t]
+    return t + " | ABA" if len(t) + 6 <= 62 else t
