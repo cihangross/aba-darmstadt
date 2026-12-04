@@ -66,7 +66,7 @@ AREAS_ALL = NEARBY + ["Bickenbach", "Alsbach-Hähnlein", "Modautal", "Erzhausen"
 
 FAQ = [
     ("Wie schnell können Sie in Darmstadt sein?", "Die Anfahrtszeit hängt von Ihrem Standort und der aktuellen Auslastung ab. Wir nennen Ihnen am Telefon eine verbindliche Zeit, bevor Sie sich entscheiden."),
-    ("Was kostet eine Türöffnung?", "Den Preis nennen wir vorab am Telefon als Festpreis. Er richtet sich nach Art der Tür, Uhrzeit und Aufwand. Änderungen gibt es nur mit Ihrer ausdrücklichen Zustimmung."),
+    ("Was kostet eine Türöffnung?", "Den Preis nennen wir vorab am Telefon als Festpreis. Die Anfahrtskosten betragen 19,- €, Zahlung ist auch per PayPal möglich. Der Preis richtet sich nach Art der Tür, Uhrzeit und Aufwand. Änderungen gibt es nur mit Ihrer ausdrücklichen Zustimmung."),
     ("Sind Sie rund um die Uhr erreichbar?", "Ja, unser Notdienst ist 24 Stunden an 365 Tagen im Jahr erreichbar."),
     ("Beschädigen Sie beim Öffnen die Tür?", "Wir öffnen zunächst immer zerstörungsfrei. Ist das technisch nicht möglich, besprechen wir die Alternativen mit Ihnen, bevor wir weiterarbeiten."),
     ("Wo finde ich Sie in Darmstadt?", "Unser Standort in Darmstadt ist die Karlstraße 47, 64283 Darmstadt. Die meisten Einsätze laufen mobil bei Ihnen vor Ort. Wenn Sie vorbeikommen möchten, vereinbaren Sie bitte vorher telefonisch einen Termin."),
@@ -206,7 +206,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <div class="stats"><div class="stat"><b>24/7</b><span>Notdienst</span></div><div class="stat"><b>Festpreis</b><span>vorab am Telefon</span></div><div class="stat"><b>Schonend</b><span>möglichst ohne Schaden</span></div></div></div>
 </div></section>
 <div class="trust"><div class="wrap">
-<div><i>€</i>Festpreis vorab</div><div><i>24</i>Rund um die Uhr erreichbar</div><div><i>✓</i>Zerstörungsfrei, wo möglich</div><div><i>§</i>Ordentliche Rechnung</div></div></div>
+<div><i>✓</i>Beschädigungsfreie bzw. zerstörungsfreie Türöffnung</div><div><i>€</i>Seriöse Preise mit TOP Preis-Leistung (PayPal-Zahlung möglich)</div><div><i>⏱</i>Schnelle Hilfe: innerhalb 20 min vor Ort</div><div><i>€</i>Anfahrtskosten 19,- €</div><div><i>★</i>Familienbetrieb seit 1995</div><div><i>§</i>Wir arbeiten auch für die Polizei &amp; Behörden</div></div></div></div>
 <section class="s"><div class="wrap"><p class="eyebrow">Leistungen</p><h2>Hilfe rund um Tür und Schloss in Darmstadt</h2><div class="cards">{svc_cards}</div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">Ablauf</p><h2>So läuft ein Einsatz ab</h2>
 <ol class="steps"><li><b>Anrufen:</b> Schildern Sie kurz die Lage und nennen Sie Ihren Standort.</li>
@@ -220,7 +220,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <p class="chips">{"".join(tlink(n) for n in NEARBY)}</p>
 <p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
-<p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div></section>
+<p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div></section>
 <section class="s"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
 <div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
 """ + footer()
