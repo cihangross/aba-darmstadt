@@ -218,7 +218,7 @@ REVIEWS = [
     ("Schneller Service, freundlicher Mitarbeiter und faire Preise. Problem wurde zügig gelöst. Empfehlenswert!", "Markus B."),
     ("Absolute Empfehlung! Der Service war super zuverlässig und extrem schnell vor Ort. Auch das Preis-Leistungs-Verhältnis stimmt hier einfach absolut. Gerne wieder! ☺️", "Sylvia G."),
 ]
-REV_HTML = "".join(f'<figure class="rev"><span class="rq" aria-hidden="true">“</span><blockquote>{E(t)}</blockquote><figcaption>{E(n)}</figcaption></figure>' for t, n in REVIEWS)
+REV_HTML = "".join(f'<figure class="rev"><div class="rh"><span class="rq" aria-hidden="true">“</span><span class="stars" role="img" aria-label="5 von 5 Sternen">★★★★★</span></div><blockquote>{E(t)}</blockquote><figcaption>{E(n)}</figcaption></figure>' for t, n in REVIEWS)
 
 home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
             "Schlüsseldienst Darmstadt: 24h Notdienst, Türöffnung ohne Schaden, Schlosswechsel, Autoöffnung. Festpreis vorab, Anfahrt 19,- €. Familienbetrieb seit 1995.",

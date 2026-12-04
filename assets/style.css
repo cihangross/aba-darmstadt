@@ -266,3 +266,6 @@ details p{margin:0;padding:0 18px 16px}
 @media(min-width:900px){.revs{grid-template-columns:repeat(3,1fr);gap:18px}}
 .rev{gap:8px}
 .rev .rq{display:block;font-family:Georgia,"Times New Roman",serif;font-size:3.2rem;line-height:1;height:34px;overflow:hidden;color:var(--amber)}
+
+.rev .rh{display:flex;justify-content:space-between;align-items:flex-start}
+.rev .stars{color:var(--amber);letter-spacing:.14em;font-size:1.05rem;line-height:1;padding-top:4px;white-space:nowrap}
