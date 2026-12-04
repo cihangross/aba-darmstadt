@@ -186,40 +186,86 @@ def add(path, html_text, prio="0.7", index=True):
     if index:
         sitemap.append((path, prio))
 
-# ---------- Startseite ----------
-svc_cards = "".join(f'<a class="card" href="/{x[0]}/"><h3>{E(x[1])}</h3><p>{E(x[2])}</p><span class="more">Mehr erfahren →</span></a>' for x in SERVICES)
+# ---------- Startseite (Landingpage-Ablauf nach Vorlage) ----------
+def _ic(p):
+    return f'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+IC_LOCK = _ic('<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>')
+IC_SHIELD = _ic('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>')
+IC_CAR = _ic('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>')
+IC_SPARK = _ic('<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/>')
+IC_CLOCK = _ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>')
+IC_EURO = _ic('<path d="M18 7a7 7 0 1 0 0 10"/><path d="M4 10h10M4 14h10"/>')
+IC_DOC = _ic('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>')
+IC_PIN2 = _ic('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>')
+IC_OK = _ic('<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>')
+IC_USER = _ic('<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>')
+IC_KEY = _ic('<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/>')
+
 MAIL = f'mailto:{CFG["email"]}?subject=Anfrage%20Schl%C3%BCsseldienst%20Darmstadt'
+LP_SVC = [("tueroeffnung", IC_KEY, "Türöffnung Darmstadt", "Schnelle, zerstörungsfreie Öffnung Ihrer Wohnungs- oder Haustür, möglichst ohne Beschädigung."),
+          ("schlosswechsel", IC_LOCK, "Schlossaustausch Darmstadt", "Neue Zylinder und Sicherheitsschlösser, fachmännisch in Darmstadt montiert."),
+          ("einbruchschutz", IC_SHIELD, "Einbruchschutz Darmstadt", "Sicherheitsbeschläge, Querriegel und Schließanlagen für Ihr Zuhause in Darmstadt."),
+          ("autoschluessel-notoeffnung", IC_CAR, "Schlüsselnotdienst Darmstadt", "Schlüssel verloren oder im Auto eingeschlossen? Wir helfen schnell weiter.")]
+lp_cards = "".join(f'<a class="lp-card" href="/{sl}/"><span class="lp-ic">{ic}</span><h3>{E(t)}</h3><p>{E(d)}</p></a>' for sl, ic, t, d in LP_SVC)
+LP_STEPS = [("Anrufen", f"Sie rufen uns unter {PHONE} an. Wir nennen Ihnen sofort den Festpreis."),
+            ("Anfahrt", "Sie erfahren am Telefon, wann wir bei Ihnen in Darmstadt sind, bevor Sie zusagen."),
+            ("Öffnen", "Zerstörungsfreie Türöffnung mit professionellem Werkzeug, wo immer es technisch geht."),
+            ("Bezahlen", "Transparente Abrechnung zum vereinbarten Preis. Sie erhalten eine ordentliche Rechnung.")]
+lp_steps = "".join(f'<div class="lp-step"><span class="n">{i+1:02d}</span><div><h3>{E(t)}</h3><p>{E(d)}</p></div></div>' for i, (t, d) in enumerate(LP_STEPS))
+LP_WHY = [(IC_SPARK, "Zerstörungsfreie Türöffnung", "Wir gehen zuerst schonend vor, damit Tür und Schloss möglichst unversehrt bleiben."),
+          (IC_CLOCK, "Anfahrtszeit ehrlich genannt", "Wie lange wir nach Darmstadt brauchen, sagen wir Ihnen am Telefon, nicht erst vor der Tür."),
+          (IC_EURO, "Festpreis vorab", "Transparente Preise und faire Abrechnung, auch nachts und am Wochenende."),
+          (IC_DOC, "Ordentliche Rechnung", "Sie erhalten eine nachvollziehbare Rechnung. Zahlungsarten klären wir vorab am Telefon."),
+          (IC_PIN2, "Standort in Darmstadt", f"Sie finden uns in der {CFG['dar_address']}. Einsätze fahren wir mobil.")]
+lp_why = "".join(f'<div class="lp-why"><h3><span class="lp-i">{ic}</span>{E(t)}</h3><p>{E(d)}</p></div>' for ic, t, d in LP_WHY)
+lp_checks = "".join(f'<li>{IC_OK}<span>{E(t)}</span></li>' for t in ["Kostenlose Beratung am Telefon", "Anfahrtskosten nennen wir vorab im Gesamtpreis", "Beschädigungsfreie Türöffnung, wo immer möglich", "Mögliche Zuschläge nennen wir vor dem Einsatz", "Rechnung nach erledigter Arbeit"])
+LP_PRINC = [("Erst Preis, dann Einsatz", "Sie hören den Festpreis am Telefon und entscheiden dann in Ruhe, ob wir kommen."),
+            ("Berechtigung prüfen", "Wir öffnen nur, wenn Sie berechtigt sind. Das schützt Sie und Ihre Nachbarn."),
+            ("Nichts ohne Ihre Zustimmung", "Ändert sich vor Ort etwas, entscheiden Sie. Wir arbeiten nicht auf Verdacht weiter.")]
+lp_princ = "".join(f'<div class="lp-q"><span class="lp-stars">{IC_OK}</span><p>{E(d)}</p><b>{E(t)}</b></div>' for t, d in LP_PRINC)
+LP_FAQ = [FAQ[0], FAQ[1], ("Wird die Tür beschädigt?", "Wir öffnen zuerst zerstörungsfrei. Nur wenn das technisch nicht möglich ist, besprechen wir Alternativen mit Ihnen, bevor etwas beschädigt wird."),
+          ("Welche Zahlungsmöglichkeiten gibt es?", "Die möglichen Zahlungsarten klären wir vorab am Telefon. Sie erhalten nach dem Einsatz eine ordentliche Rechnung."),
+          ("Sind Sie auch im Umland von Darmstadt tätig?", f"Ja, wir sind mobil in ganz Darmstadt und im Umland unterwegs, zum Beispiel in {', '.join(NEARBY[:5])} und weiteren Orten. Alle Orte finden Sie unter Einsatzgebiet.")]
+lp_faq = "".join(f'<details{" open" if i==0 else ""}><summary>{E(q)}</summary><p>{E(a)}</p></details>' for i, (q, a) in enumerate(LP_FAQ))
 home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | ABA",
             "Schlüsseldienst für Darmstadt und Umgebung: 24h Notdienst, Türöffnung ohne Schaden, Festpreis vorab am Telefon. Jetzt anrufen.",
-            "/", locksmith_schema() + faq_schema(FAQ)) + header() + f"""
+            "/", locksmith_schema() + faq_schema(LP_FAQ)) + header() + f"""
 <section class="hero"><div class="wrap hero-grid"><div>
-<p class="pill">{ICON_PIN}<span>Darmstadt · Südhessen · Notdienst</span></p>
+<p class="pill">{ICON_PIN}<span>Darmstadt · {E(CFG['dar_zip'])} · Südhessen</span></p>
 <h1>Schlüsseldienst <span class="acc">Darmstadt</span></h1>
 <p class="sub">24/7 Türöffnung zum Festpreis</p>
-<p class="lead">Ausgesperrt in Darmstadt oder Umgebung? Wir öffnen Ihre Tür <strong>zerstörungsfrei</strong>, wo immer es geht, und nennen den <strong>Festpreis vorab</strong> am Telefon. Tag und Nacht erreichbar.</p>
+<p class="lead">Ausgesperrt in Darmstadt oder den umliegenden Orten? Wir öffnen Ihre Tür <strong>zerstörungsfrei</strong> und zum <strong>Festpreis vorab</strong>. Tag und Nacht, die Anfahrtszeit nennen wir Ihnen am Telefon.</p>
 <p class="ctas">{tel_btn("btn big")}<a class="btn big ghost" href="{MAIL}">{ICON_MAIL}<span>Anfrage senden</span></a></p>
 </div>
 <div class="vis"><div class="art">{ICON_KEY_BIG}</div>
 <div class="stats"><div class="stat"><b>24/7</b><span>Notdienst</span></div><div class="stat"><b>Festpreis</b><span>vorab am Telefon</span></div><div class="stat"><b>Schonend</b><span>möglichst ohne Schaden</span></div></div></div>
 </div></section>
-<div class="trust"><div class="wrap">
-<div><i>€</i>Festpreis vorab</div><div><i>24</i>Rund um die Uhr erreichbar</div><div><i>✓</i>Zerstörungsfrei, wo möglich</div><div><i>§</i>Ordentliche Rechnung</div></div></div>
-<section class="s"><div class="wrap"><p class="eyebrow">Leistungen</p><h2>Hilfe rund um Tür und Schloss in Darmstadt</h2><div class="cards">{svc_cards}</div></div></section>
-<section class="s alt"><div class="wrap"><p class="eyebrow">Ablauf</p><h2>So läuft ein Einsatz ab</h2>
-<ol class="steps"><li><b>Anrufen:</b> Schildern Sie kurz die Lage und nennen Sie Ihren Standort.</li>
-<li><b>Festpreis hören:</b> Sie erfahren Preis und Anfahrtszeit, bevor Sie zusagen.</li>
-<li><b>Öffnung:</b> Wir öffnen möglichst ohne Schaden an Tür und Schloss.</li>
-<li><b>Rechnung:</b> Sie bezahlen den vereinbarten Preis und erhalten eine ordentliche Rechnung.</li></ol></div></section>
-<section class="s"><div class="wrap"><p class="eyebrow">Einsatzgebiet</p><h2>Mobil in Darmstadt &amp; Umgebung</h2>
-<p class="muted">Schlüsseldienst in allen Darmstädter Stadtteilen und im Umland: {E(", ".join(NEARBY))}. Unser Notdienst ist rund um die Uhr erreichbar. Die Anfahrtszeit nennen wir Ihnen am Telefon.</p>
-<div class="panel"><h3>{ICON_PIN}<span>Darmstadt</span></h3>
-<p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
-<p class="chips">{"".join(tlink(n) for n in NEARBY)}</p>
-<p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
-<section class="s alt"><div class="wrap"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
-<p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div></section>
-<section class="s"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
-<div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
+<section class="s"><div class="wrap"><p class="eyebrow">Leistungen in Darmstadt</p><h2>Ihr Schlüsseldienst: kompetent &amp; fair</h2>
+<p><a class="lp-more" href="/kontakt/">Beratung anfordern →</a></p><div class="lp-cards">{lp_cards}</div></div></section>
+<section class="s alt"><div class="wrap"><p class="eyebrow">So einfach geht's</p><h2>In 4 Schritten zur offenen Tür</h2><div class="lp-steps">{lp_steps}</div></div></section>
+<section class="s"><div class="wrap"><p class="eyebrow">Warum wir</p><h2>Ihr Schlüsseldienst in Darmstadt</h2>
+<p class="muted">Ehrliche Arbeit, faire Preise und Verlässlichkeit, wenn es darauf ankommt.</p><div class="lp-whys">{lp_why}</div></div></section>
+<section class="s alt"><div class="wrap"><p class="eyebrow">Festpreis</p><h2>Faire Preise. Keine bösen Überraschungen.</h2>
+<p class="muted">Wir nennen Ihnen den Endpreis bereits am Telefon: ehrlich, transparent und ohne versteckte Kosten.</p>
+<ul class="lp-checks">{lp_checks}</ul>
+<div class="lp-garantie"><p class="eyebrow">Festpreis vorab</p><h3>Endpreis schon am Telefon</h3>
+<p class="muted">Sie hören den Preis inklusive Anfahrt nach Darmstadt, bevor Sie zusagen. Mögliche Zuschläge, zum Beispiel nachts, nennen wir im Gesamtpreis.</p>
+<ul class="lp-checks small">{"".join(f"<li>{IC_OK}<span>{E(t)}</span></li>" for t in ["Preis vorab, kein Kleingedrucktes", "Zerstörungsfreie Türöffnung", "Ordentliche Rechnung"])}</ul>
+<p>{tel_btn("btn big")}</p></div></div></section>
+<section class="s"><div class="wrap"><p class="eyebrow">Unser Versprechen</p><h2>Darauf können Sie sich verlassen</h2><div class="lp-qs">{lp_princ}</div></div></section>
+<section class="s alt"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{lp_faq}</div></section>
+<section class="s" id="kontakt"><div class="wrap"><p class="eyebrow">Kontakt</p><h2>Sofort-Hilfe rund um die Uhr</h2>
+<p class="muted">Im Notfall am schnellsten: einfach anrufen. Für unverbindliche Anfragen nutzen Sie gern das Formular oder schreiben Sie uns eine E-Mail.</p>
+<div class="lp-contact"><a class="lp-ct" href="tel:{TEL}"><span class="lp-ic on">{ICON_PHONE}</span><span><small>24/7 Notruf</small><b>{E(PHONE)}</b></span></a>
+<a class="lp-ct" href="mailto:{E(CFG['email'])}"><span class="lp-ic">{ICON_MAIL}</span><span><small>E-Mail</small><b>{E(CFG['email'])}</b></span></a>
+<div class="lp-ct"><span class="lp-ic">{ICON_PIN}</span><span><small>Einsatzgebiet</small><b>Darmstadt &amp; Umgebung</b></span></div></div>
+<form class="lp-form" id="lpf" action="mailto:{E(CFG['email'])}" method="post" enctype="text/plain"><h3>Anfrage senden</h3>
+<label>Name<input name="Name" autocomplete="name" required></label>
+<label>Telefon<input name="Telefon" type="tel" autocomplete="tel" required></label>
+<label>Ihre Nachricht<textarea name="Nachricht" rows="4" placeholder="Wo sind Sie und was ist passiert?"></textarea></label>
+<button class="btn big" type="submit">{ICON_MAIL}<span>Anfrage senden</span></button>
+<p class="small muted">Bei Notfällen bitte direkt anrufen. Die Anfrage öffnet Ihr E-Mail-Programm.</p></form></div></section>
+<script>(function(){{var f=document.getElementById("lpf");if(!f)return;f.addEventListener("submit",function(e){{e.preventDefault();var d=new FormData(f);var b="Name: "+d.get("Name")+"\\nTelefon: "+d.get("Telefon")+"\\n\\n"+d.get("Nachricht");location.href="mailto:{CFG['email']}?subject="+encodeURIComponent("Anfrage Schlüsseldienst Darmstadt")+"&body="+encodeURIComponent(b)}})}})()</script>
 """ + footer()
 add("/", home, "1.0")
 

@@ -192,3 +192,45 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .logo-t small{display:none}
   .trust .wrap{grid-template-columns:1fr}
 }
+
+/* Landingpage nach Vorlage */
+.lp-more{color:var(--amber);font-weight:700;text-decoration:none}
+.lp-cards{display:grid;gap:16px;margin-top:22px;grid-template-columns:1fr}
+.lp-card{display:block;background:var(--bg);border:1px solid var(--line);border-radius:26px;padding:28px 26px;text-decoration:none;color:var(--text);transition:border-color .15s}
+.lp-card:hover{border-color:var(--amber)}
+.lp-ic{display:inline-grid;place-items:center;width:60px;height:60px;border-radius:18px;background:var(--grad);color:#1a1205}
+.lp-ic svg{width:28px;height:28px;stroke:#1a1205}
+.lp-ic:not(.on){}
+.lp-card h3{margin:22px 0 8px;font-size:1.3rem}
+.lp-card p{margin:0;color:var(--muted)}
+.lp-steps{position:relative;display:grid;gap:16px;margin-top:26px;padding-left:2px}
+.lp-step{display:flex;gap:0;position:relative}
+.lp-step .n{position:absolute;left:0;top:-4px;width:42px;height:42px;border-radius:50%;background:var(--grad);color:#1a1205;font-weight:800;display:grid;place-items:center;font-size:.95rem;z-index:1}
+.lp-step>div{margin-left:34px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 22px 22px 28px;flex:1}
+.lp-step h3{margin:0 0 6px;font-size:1.25rem}.lp-step p{margin:0;color:var(--muted)}
+.lp-whys{display:grid;gap:14px;margin-top:22px}
+.lp-why{border:1px solid var(--line);border-radius:22px;padding:18px 20px;background:var(--bg)}
+.lp-why h3{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:1.08rem}
+.lp-i{color:var(--amber);display:inline-flex}.lp-i svg{width:26px;height:26px}
+.lp-why p{margin:0;color:var(--muted);font-size:.97rem}
+.lp-checks{list-style:none;padding:0;margin:20px 0;display:grid;gap:14px}
+.lp-checks li{display:flex;gap:12px;align-items:center}
+.lp-checks svg{width:28px;height:28px;color:var(--amber);flex:none}
+.lp-checks.small{margin:18px 0}
+.lp-garantie{margin-top:26px;border:1px solid rgba(246,183,60,.4);border-radius:28px;padding:26px 24px;background:linear-gradient(180deg,#0e1623,#0a1019);box-shadow:0 0 60px rgba(246,183,60,.08)}
+.lp-garantie h3{font-size:1.6rem;margin:4px 0 10px}
+.lp-qs{display:grid;gap:14px;margin-top:22px}
+.lp-q{border:1px solid var(--line);border-radius:24px;padding:22px;background:var(--card)}
+.lp-stars svg{width:28px;height:28px;color:var(--amber)}
+.lp-q p{color:var(--muted);margin:12px 0 14px}
+.lp-contact{display:grid;gap:14px;margin:22px 0}
+.lp-ct{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:18px 20px;text-decoration:none;color:var(--text);background:var(--bg);min-width:0}
+.lp-ct .lp-ic{width:54px;height:54px;flex:none;background:#151c27;color:var(--amber)}
+.lp-ct .lp-ic.on{background:var(--grad);color:#1a1205}
+.lp-ct small{display:block;color:var(--muted)}.lp-ct b{font-size:1.2rem;overflow-wrap:anywhere}
+.lp-form{border:1px solid var(--line);border-radius:26px;padding:24px;background:var(--card);margin-top:8px}
+.lp-form label{display:block;margin:14px 0;color:var(--muted);font-size:.95rem}
+.lp-form input,.lp-form textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:14px;font:inherit;font-size:16px}
+.lp-form input:focus,.lp-form textarea:focus{outline:none;border-color:var(--amber)}
+.lp-form button{border:0;cursor:pointer;margin-top:6px}
+@media(min-width:760px){.lp-cards{grid-template-columns:repeat(2,1fr)}.lp-whys{grid-template-columns:repeat(2,1fr)}.lp-qs{grid-template-columns:repeat(3,1fr)}.lp-contact{grid-template-columns:repeat(3,1fr)}}
