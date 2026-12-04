@@ -199,7 +199,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <p class="lead">Ausgesperrt in Darmstadt oder Umgebung? Wir öffnen Ihre Tür <strong>zerstörungsfrei</strong>, wo immer es geht, und nennen den <strong>Festpreis vorab</strong> am Telefon. Tag und Nacht erreichbar.</p>
 <p class="ctas">{tel_btn("btn big")}<a class="btn big ghost" href="{MAIL}">{ICON_MAIL}<span>Anfrage senden</span></a></p>
 </div>
-<div class="vis"><div class="art">{ICON_KEY_BIG}</div>
+<div class="vis"><div class="art photo"><img src="/hero-team.jpg" alt="ABA Schlüsseldienst Mitarbeiter im Lager" width="720" height="1080" fetchpriority="high"></div>
 <div class="stats"><div class="stat"><b>24/7</b><span>Notdienst</span></div><div class="stat"><b>Festpreis</b><span>vorab am Telefon</span></div><div class="stat"><b>Schonend</b><span>möglichst ohne Schaden</span></div></div></div>
 </div></section>
 <div class="trust"><div class="wrap">
@@ -420,6 +420,7 @@ shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.
 for _f in ("logo.png", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png"):
     shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
 shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
+shutil.copy(os.path.join(ROOT, "assets", "hero-team.jpg"), os.path.join(OUT, "hero-team.jpg"))
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for p, pr in sitemap:
