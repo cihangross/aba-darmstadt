@@ -73,6 +73,9 @@ FAQ = [
 ]
 
 from posts import POSTS
+from posts2 import POSTS2
+from more import MORE
+POSTS = POSTS + POSTS2
 from topics import TOPICS
 from deepen import DEEPEN
 from towns_a import T as _TA
@@ -363,7 +366,7 @@ add("/ratgeber/", body, "0.8")
 for p in POSTS:
     svc = next(x for x in SERVICES if x[0] == p["svc"])
     others = [q for q in POSTS if q["slug"] != p["slug"]]
-    more = "".join(f'<li><a href="/ratgeber/{q["slug"]}/">{E(q["title"])}</a></li>' for q in others[:4])
+    more = "".join(f'<li><a href="/ratgeber/{q["slug"]}/">{E(q["title"])}</a></li>' for q in others[:6])
     dist = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)
     schema = '<script type="application/ld+json">' + json.dumps({
         "@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"], "description": p["desc"],
@@ -374,7 +377,7 @@ for p in POSTS:
         "mainEntityOfPage": f"{DOMAIN}/ratgeber/{p['slug']}/"}, ensure_ascii=False) + "</script>"
     body = head(p["title"] + " | ABA Ratgeber", fit_desc(p["desc"]), f"/ratgeber/{p['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/ratgeber/">Ratgeber</a></nav>
-<h1>{E(p["title"])}</h1>{render_body(p["body"])}{render_body(DEEPEN.get(p["slug"], []))}
+<h1>{E(p["title"])}</h1>{render_body(p["body"])}{render_body(DEEPEN.get(p["slug"], []))}{render_body(MORE.get(p["slug"], []))}
 <div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
 <h2>Einsatzorte in Darmstadt</h2><p class="chips">{dist}</p>
 <h2>Weitere Artikel</h2><ul>{more}</ul></main>""" + footer()
