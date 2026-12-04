@@ -290,7 +290,7 @@ for slug, name, short, paras, bullets in SERVICES:
 <div class="cta-box"><b>Jetzt Klarheit statt Warten</b><p>Ein Anruf genügt: Sie erfahren Preis und Ankunftszeit, bevor wir losfahren. Anfahrt 19,-&nbsp;€, zerstörungsfrei wo möglich.</p>{tel_btn("btn big")}</div>
 <h2>So läuft es ab</h2><ol class="steps"><li>Sie rufen an und schildern die Lage.</li><li>Sie erfahren den Festpreis und die Anfahrtszeit.</li><li>Wir erledigen die Arbeit möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung.</li></ol>
 {faq_block}
-<h2>{E(name)} in Ihrem Stadtteil und Ihrer Gemeinde</h2><p>{E(name)} bieten wir in ganz Darmstadt und im Umland an. Wählen Sie Ihren Ort und sehen Sie, wie wir dort helfen:</p><p class="chips">{place_links}</p>
+<h2>{E(name)} in Ihrem Stadtteil und Ihrer Gemeinde</h2><p>{E(name)} bieten wir in ganz Darmstadt und im Umland an. Wählen Sie Ihren Ort und sehen Sie, wie wir dort helfen:</p><p class="plinks">{place_links}</p>
 {rel}<h2>Weitere Leistungen</h2><ul>{others}</ul></main>""" + footer()
     add(f"/{slug}/", body, "0.9")
 
@@ -355,7 +355,7 @@ body = head("Einsatzgebiet Darmstadt und Umgebung | ABA Schlüsseldienst", "Eins
 <p class="lead">Wir sind mobil in ganz Darmstadt und im Umland im Einsatz.</p>
 <h2>Stadtteile</h2><p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
 <h2>Umland</h2><p class="chips">{"".join(tlink(n) for n in AREAS_ALL)}</p>
-<p>Nicht dabei? Rufen Sie uns an, wir klären am Telefon, ob und wann wir bei Ihnen sein können: {tel_btn("btn")}</p></main>""" + footer()
+<p>Nicht dabei? Rufen Sie uns an, wir klären am Telefon, ob und wann wir bei Ihnen sein können.</p><p>{tel_btn("btn big")}</p></main>""" + footer()
 add("/einsatzgebiet/", body, "0.8")
 
 # ---------- Kontakt ----------
