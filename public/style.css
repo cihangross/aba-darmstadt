@@ -194,5 +194,5 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
 .vis .art.photo{display:block;aspect-ratio:4/3;padding:0;background:#05080e;position:relative}
-.vis .art.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block;border-radius:22px}
+.vis .art.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;border-radius:22px}
 .vis .art.photo:after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(180deg,transparent 55%,rgba(5,8,14,.85));pointer-events:none}
