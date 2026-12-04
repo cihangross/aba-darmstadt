@@ -80,6 +80,7 @@ from posts3 import POSTS3
 from more import MORE
 POSTS = POSTS + POSTS2 + POSTS3
 from topics import TOPICS
+import landing as LD
 from deepen import DEEPEN
 from towns_a import T as _TA
 from towns_b import T as _TB
@@ -176,6 +177,7 @@ NAMES.update({f"/schluesseldienst-{d[0]}/": d[1] for d in DISTRICTS})
 NAMES.update({f"/schluesseldienst-{k}/": v[0] for k, v in TOWNS.items()})
 NAMES.update({f"/ratgeber/{p['slug']}/": p["title"] for p in POSTS})
 NAMES.update({f"/darmstadt/{t['slug']}/": t["title"] for t in TOPICS})
+NAMES.update({f"/{LD.SLUG}/": "Tür zugefallen Darmstadt"})
 NAMES.update({"/einsatzgebiet/": "Einsatzgebiet", "/ratgeber/": "Ratgeber", "/kontakt/": "Kontakt"})
 SVC_NAME = {x[0]: x[1] for x in SERVICES}
 
@@ -235,6 +237,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
 <p class="sub">24/7 Türöffnung zum Festpreis</p>
 <p class="lead">Ausgesperrt in Darmstadt oder Umgebung? Wir öffnen Ihre Tür <strong>zerstörungsfrei</strong>, wo immer es geht, und nennen den <strong>Festpreis vorab</strong> am Telefon. Tag und Nacht erreichbar.</p>
 <p class="ctas">{tel_btn("btn big")}<a class="btn big ghost" href="{MAIL}">{ICON_MAIL}<span>Anfrage senden</span></a></p>
+<p class="small"><a href="/tuer-zugefallen-darmstadt/">Tür zugefallen? Hier gibt es Soforthilfe</a></p>
 </div>
 <div class="vis"><div class="art photo"><picture><source type="image/webp" srcset="/hero-480.webp 480w, /hero-720.webp 720w" sizes="(max-width:700px) calc(100vw - 80px), 480px"><img src="/hero-team.jpg" alt="ABA Schlüsseldienst Mitarbeiter im Lager" width="720" height="1080" fetchpriority="high" decoding="async"></picture></div>
 <div class="stats"><div class="stat"><b>24/7</b><span>Notdienst</span></div><div class="stat"><b>Festpreis</b><span>vorab am Telefon</span></div><div class="stat"><b>Schonend</b><span>möglichst ohne Schaden</span></div></div></div>
@@ -278,6 +281,8 @@ for slug, name, short, paras, bullets in SERVICES:
     rel = ""
     if related:
         rel = "<h2>Mehr zum Thema</h2><ul>" + "".join(f'<li><a href="/ratgeber/{p["slug"]}/">{E(p["title"])}</a></li>' for p in related) + "</ul>"
+    if slug == "tueroeffnung":
+        rel = '<h2>Notfall</h2><ul><li><a href="/tuer-zugefallen-darmstadt/">Tür zugefallen in Darmstadt: Notöffnung 24h</a></li></ul>' + rel
     tl = [t for t in TOPICS if t["svc"] == slug]
     if tl:
         rel += "<h2>Darmstadt: weitere Hilfe</h2><ul>" + "".join(f'<li><a href="/darmstadt/{t["slug"]}/">{E(t["title"])}</a></li>' for t in tl) + "</ul>"
@@ -315,6 +320,7 @@ for slug, name, area, intro in DISTRICTS:
     didx = [d_[0] for d_ in DISTRICTS].index(slug)
     title, desc = place_meta(name + " Darmstadt" if name != "Darmstadt-Mitte" else name, didx)
     svc = "".join(f'<li><a href="/{s_[0]}/">{E(KW[s_[0]])} in {E(name)}</a></li>' for s_ in SERVICES)
+    svc = f'<li><a href="/tuer-zugefallen-darmstadt/">Tür zugefallen in {E(name)}: Notöffnung</a></li>' + svc
     ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in POSTS[didx % 10::10][:1] + POSTS[(didx + 3) % len(POSTS)::7][:2])
     others = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS if d[0] != slug)
     secs = "".join(f"<h2>{E(h)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for h, ps in c["sections"])
@@ -345,6 +351,7 @@ for idx, n in enumerate(AREAS_ALL):
     title, desc = place_meta(name, idx + len(DISTRICTS))
     near = [AREAS_ALL[(idx + k) % len(AREAS_ALL)] for k in range(1, 9)]
     svc = "".join(f'<li><a href="/{s_[0]}/">{E(KW[s_[0]])} in {E(name)}</a></li>' for s_ in SERVICES)
+    svc = f'<li><a href="/tuer-zugefallen-darmstadt/">Tür zugefallen in {E(name)}: Notöffnung</a></li>' + svc
     ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in [POSTS[(idx * 3 + k) % len(POSTS)] for k in range(3)])
     schema = locksmith_schema() + faq_schema(faqs)
     body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
@@ -416,10 +423,34 @@ for p in POSTS:
     body = head(seo_title(p["title"]), fit_desc(p["desc"]), f"/ratgeber/{p['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/ratgeber/">Ratgeber</a></nav>
 <h1>{E(p["title"])}</h1>{render_body(p["body"])}{render_body(DEEPEN.get(p["slug"], []))}{render_body(MORE.get(p["slug"], []))}
-<div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
+<div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>{('<a href="/tuer-zugefallen-darmstadt/">Tür zugefallen? Notöffnung in Darmstadt</a> · ' if p["slug"]=="tuer-zugefallen-darmstadt" else "")}Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
 <h2>Einsatzorte in Darmstadt</h2><p class="chips">{dist}</p>
 <h2>Weitere Artikel</h2><ul>{more}</ul></main>""" + footer()
     add(f"/ratgeber/{p['slug']}/", body, "0.7")
+
+
+# ---------- Notfall-Landingpage: Tür zugefallen ----------
+def _ld_page():
+    secs = ""
+    for h, ps in LD.SECTIONS:
+        secs += f"<h2>{E(h)}</h2>"
+        for p in ps:
+            secs += ("<ul>" + "".join(f"<li>{E(x)}</li>" for x in p) + "</ul>") if isinstance(p, list) else f"<p>{E(p)}</p>"
+    dist = "".join(f'<a href="/schluesseldienst-{d[0]}/">Tür zugefallen {E(d[1])}</a>' for d in DISTRICTS)
+    svc_schema = '<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "Service", "name": "Türöffnung bei zugefallener Tür in Darmstadt",
+        "serviceType": "Türöffnung", "description": LD.DESC, "areaServed": {"@type": "City", "name": "Darmstadt"},
+        "provider": {"@type": "Locksmith", "name": CFG["brand"], "telephone": TEL, "url": DOMAIN + "/"}}, ensure_ascii=False) + "</script>"
+    schema = locksmith_schema() + svc_schema + faq_schema(LD.FAQ)
+    return head(LD.TITLE, LD.DESC, f"/{LD.SLUG}/", schema) + header() + f"""
+<main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/tueroeffnung/">Türöffnung</a> › Tür zugefallen</nav>
+<h1>{E(LD.H1)}</h1><p class="lead">{E(LD.LEAD)}</p><p>{tel_btn("btn big")}</p>
+{secs}
+<div class="cta-box"><b>Jetzt anrufen, Festpreis hören</b><p>Sie erfahren Preis und Ankunftszeit, bevor wir losfahren. Anfahrt 19,-&nbsp;€, 24 Stunden erreichbar.</p>{tel_btn("btn big")}</div>
+<h2>Häufige Fragen</h2>{faq_html(LD.FAQ)}
+<h2>Tür zugefallen in Ihrem Stadtteil</h2><p>Wir sind in ganz Darmstadt mobil im Einsatz. Wählen Sie Ihren Stadtteil:</p><p class="plinks">{dist}</p>
+<h2>Mehr zum Thema</h2><ul><li><a href="/tueroeffnung/">Türöffnung in Darmstadt</a></li><li><a href="/ratgeber/tuer-zugefallen-darmstadt/">Ratgeber: Tür zugefallen, was Sie vorher wissen sollten</a></li><li><a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Schlüsseldienst-Kosten: Abzocke erkennen</a></li><li><a href="/schluesselnotdienst-24h/">Schlüsselnotdienst 24h</a></li></ul></main>""" + footer()
+add(f"/{LD.SLUG}/", _ld_page(), "0.95")
 
 # ---------- Darmstadt-Themenseiten (nur von Leistungsseiten und untereinander verlinkt) ----------
 for t in TOPICS:

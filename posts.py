@@ -2,7 +2,7 @@
 # svc = Slug der passenden Leistungsseite.
 POSTS = [
  dict(slug="tuer-zugefallen-darmstadt", svc="tueroeffnung",
-  title="Tür zugefallen in Darmstadt: Was Sie jetzt tun können",
+  title="Tür zugefallen: Was Sie wissen sollten, bevor Sie anrufen",
   desc="Tür zugefallen, Schlüssel drinnen? So gehen Sie in Darmstadt vor und wann ein Schlüsseldienst die beste Lösung ist.",
   body=[
    "Eine zugefallene Tür ist ärgerlich, aber meistens kein Drama. Entscheidend ist der Unterschied: Bei einer nur zugefallenen Tür ist die Falle eingerastet, das Schloss aber nicht abgeschlossen. Bei einer abgeschlossenen Tür ist zusätzlich der Riegel herausgedreht.",
