@@ -228,3 +228,10 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 
 .fbottom .made a,.fbottom .made a:hover,.fbottom .made a:focus{text-decoration:none;border:0;border-bottom:0;background:none;box-shadow:none;color:inherit;font-weight:700}
+/* Transparenz: gleiche Abstände wie die übrigen Sektionen (Eyebrow, Headline, Text) */
+.who{row-gap:0}
+.who .eyebrow{margin:0}
+.who h2{margin:.3em 0 .55em}
+.who-t{margin-top:0}
+.who-v{margin-top:20px}
+@media(min-width:900px){.who-v{margin-top:0}.who-t{margin-top:0}}
