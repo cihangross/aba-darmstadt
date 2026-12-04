@@ -97,8 +97,13 @@ def fit_desc(d):
 def tel_btn(cls="btn"):
     return f'<a class="{cls}" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a>'
 
-import hashlib
-CSSV = hashlib.md5(open(os.path.join(ROOT, 'assets', 'style.css'), 'rb').read()).hexdigest()[:8]
+import hashlib, re as _re
+_css = open(os.path.join(ROOT, 'assets', 'style.css'), encoding='utf-8').read()
+_css = _re.sub(r"/\*.*?\*/", "", _css, flags=_re.S)
+_css = _re.sub(r"\s+", " ", _css)
+_css = _re.sub(r"\s*([{};,>])\s*", r"\1", _css)
+CSS_MIN = _css.replace(";}", "}").strip()
+CSSV = hashlib.md5(CSS_MIN.encode()).hexdigest()[:8]
 
 def head(title, desc, path, extra_schema="", noindex=False):
     url = DOMAIN + path
@@ -119,7 +124,7 @@ def head(title, desc, path, extra_schema="", noindex=False):
 def header():
     nav = "".join(f'<a href="/{x[0]}/">{E(x[1].split(" und ")[0])}</a>' for x in SERVICES[:4])
     return f"""<header class="top"><div class="wrap bar">
-<a class="logo" href="/"><img class="logo-img" src="/logo.png" width="46" height="46" alt="ABA Schlüsseldienst Logo"><span class="logo-t">{E(CFG['brand'])}<small>Darmstadt</small></span></a>
+<a class="logo" href="/"><img class="logo-img" src="/logo-92.png" width="46" height="46" alt="ABA Schlüsseldienst Logo"><span class="logo-t">{E(CFG['brand'])}<small>Darmstadt</small></span></a>
 <nav class="dnav">{nav}<a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/kontakt/">Kontakt</a></nav>
 <a class="btn sm" href="tel:{TEL}">{ICON_PHONE}<span>Anrufen</span></a></div></header>"""
 
@@ -222,7 +227,7 @@ REV_HTML = "".join(f'<figure class="rev"><div class="rh"><span class="rq" aria-h
 
 home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
             "Schlüsseldienst Darmstadt: 24h Notdienst, Türöffnung ohne Schaden, Schlosswechsel, Autoöffnung. Festpreis vorab, Anfahrt 19,- €. Familienbetrieb seit 1995.",
-            "/", '<link rel="preload" as="image" href="/hero-team.jpg" fetchpriority="high">' + locksmith_schema() + faq_schema(FAQ)) + header() + f"""
+            "/", '<link rel="preload" as="image" type="image/webp" imagesrcset="/hero-480.webp 480w, /hero-720.webp 720w" imagesizes="(max-width:700px) calc(100vw - 80px), 480px" fetchpriority="high">' + locksmith_schema() + faq_schema(FAQ)) + header() + f"""
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="pill">{ICON_PIN}<span>Darmstadt · Südhessen · Notdienst</span></p>
 <h1>Schlüsseldienst <span class="acc">Darmstadt</span></h1>
@@ -230,7 +235,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
 <p class="lead">Ausgesperrt in Darmstadt oder Umgebung? Wir öffnen Ihre Tür <strong>zerstörungsfrei</strong>, wo immer es geht, und nennen den <strong>Festpreis vorab</strong> am Telefon. Tag und Nacht erreichbar.</p>
 <p class="ctas">{tel_btn("btn big")}<a class="btn big ghost" href="{MAIL}">{ICON_MAIL}<span>Anfrage senden</span></a></p>
 </div>
-<div class="vis"><div class="art photo"><img src="/hero-team.jpg" alt="ABA Schlüsseldienst Mitarbeiter im Lager" width="720" height="1080" fetchpriority="high"></div>
+<div class="vis"><div class="art photo"><picture><source type="image/webp" srcset="/hero-480.webp 480w, /hero-720.webp 720w" sizes="(max-width:700px) calc(100vw - 80px), 480px"><img src="/hero-team.jpg" alt="ABA Schlüsseldienst Mitarbeiter im Lager" width="720" height="1080" fetchpriority="high" decoding="async"></picture></div>
 <div class="stats"><div class="stat"><b>24/7</b><span>Notdienst</span></div><div class="stat"><b>Festpreis</b><span>vorab am Telefon</span></div><div class="stat"><b>Schonend</b><span>möglichst ohne Schaden</span></div></div></div>
 </div></section>
 <div class="trust"><div class="wrap tgrid">{TRUST}</div></div></div></div>
@@ -248,7 +253,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
 <p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">Bewertungen</p><h2>Das sagen unsere Kunden</h2><div class="revs">{REV_HTML}</div></div></section>
 <section class="s"><div class="wrap who"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
-<div class="who-t"><p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div><div class="vis who-v"><div class="art photo"><img src="/team.jpg" alt="Das Team von ABA Schlüsseldienst" width="1000" height="655" loading="lazy"></div></div></div></section>
+<div class="who-t"><p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div><div class="vis who-v"><div class="art photo"><picture><source type="image/webp" srcset="/team-640.webp 640w, /team-1000.webp 1000w" sizes="(max-width:900px) calc(100vw - 80px), 480px"><img src="/team.jpg" alt="Das Team von ABA Schlüsseldienst" width="1000" height="655" loading="lazy" decoding="async"></picture></div></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
 <div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
 """ + footer()
@@ -499,13 +504,15 @@ for path, content in pages.items():
     os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w", encoding="utf-8").write(content)
 
-shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
+open(os.path.join(OUT, "style.css"), "w", encoding="utf-8").write(CSS_MIN)
 for _f in ("logo.png", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png"):
     shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
 shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
 open(os.path.join(OUT, "abaindexnow7f3k29x1q8.txt"), "w").write("abaindexnow7f3k29x1q8")
 shutil.copy(os.path.join(ROOT, "assets", "hero-team.jpg"), os.path.join(OUT, "hero-team.jpg"))
 shutil.copy(os.path.join(ROOT, "assets", "team.jpg"), os.path.join(OUT, "team.jpg"))
+for _f in ("hero-480.webp", "hero-720.webp", "team-640.webp", "team-1000.webp", "logo-92.png"):
+    shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for p, pr in sitemap:
