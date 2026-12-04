@@ -75,6 +75,13 @@ FAQ = [
 from posts import POSTS
 from topics import TOPICS
 from deepen import DEEPEN
+from towns_a import T as _TA
+from towns_b import T as _TB
+TOWNS = {**_TA, **_TB}
+TOWN_SLUG = {v[0]: k for k, v in TOWNS.items()}
+assert all(n in TOWN_SLUG for n in AREAS_ALL), [n for n in AREAS_ALL if n not in TOWN_SLUG]
+def tlink(n):
+    return f'<a href="/schluesseldienst-{TOWN_SLUG[n]}/">{E(n)}</a>'
 
 def fit_desc(d):
     for suf in (" Praxistipps vom Schlüsseldienst in Darmstadt.", " Festpreis vorab, Notdienst 24h."):
@@ -110,7 +117,7 @@ def header():
 
 def footer():
     dist = "".join(f'<li><a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a></li>' for d in DISTRICTS)
-    towns = "".join(f"<li>{E(n)}</li>" for n in AREAS_ALL)
+    towns = "".join(f"<li>{tlink(n)}</li>" for n in AREAS_ALL)
     return f"""<footer><div class="wrap fgrid">
 <div><h3>{E(CFG['brand'])} – Darmstadt</h3>
 <p><a class="fl" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a><br><a class="fl" href="mailto:{E(CFG['email'])}">{ICON_MAIL}<span>{E(CFG['email'])}</span></a></p>
@@ -148,6 +155,7 @@ def faq_html(items):
 
 NAMES = {f"/{x[0]}/": x[1] for x in SERVICES}
 NAMES.update({f"/schluesseldienst-{d[0]}/": d[1] for d in DISTRICTS})
+NAMES.update({f"/schluesseldienst-{k}/": v[0] for k, v in TOWNS.items()})
 NAMES.update({f"/ratgeber/{p['slug']}/": p["title"] for p in POSTS})
 NAMES.update({f"/darmstadt/{t['slug']}/": t["title"] for t in TOPICS})
 NAMES.update({"/einsatzgebiet/": "Einsatzgebiet", "/ratgeber/": "Ratgeber", "/kontakt/": "Kontakt"})
@@ -206,7 +214,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <p class="muted">Schlüsseldienst in allen Darmstädter Stadtteilen und im Umland: {E(", ".join(NEARBY))}. Unser Notdienst ist rund um die Uhr erreichbar. Die Anfahrtszeit nennen wir Ihnen am Telefon.</p>
 <div class="panel"><h3>{ICON_PIN}<span>Darmstadt</span></h3>
 <p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
-<p class="chips">{"".join(f'<span>{E(n)}</span>' for n in NEARBY)}</p>
+<p class="chips">{"".join(tlink(n) for n in NEARBY)}</p>
 <p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
 <p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div></section>
@@ -273,13 +281,39 @@ for slug, name, area, intro in DISTRICTS:
 <h2>Weitere Stadtteile</h2><p class="chips">{others}</p></main>""" + footer()
     add(f"/schluesseldienst-{slug}/", body, "0.8")
 
+# ---------- Einzugsgebiet-Orte ----------
+for idx, n in enumerate(AREAS_ALL):
+    slug = TOWN_SLUG[n]
+    name, lead, paras = TOWNS[slug]
+    faqs = [(f"Wie schnell sind Sie in {name}?", f"Die Anfahrtszeit hängt von Ihrem Standort und der Auslastung ab. Wir nennen Ihnen am Telefon eine ehrliche Zeit für {name}, bevor Sie sich entscheiden."),
+            (f"Was kostet ein Schlüsseldienst in {name}?", "Den Preis nennen wir vorab als Festpreis. Er richtet sich nach Tür, Uhrzeit, Entfernung und Aufwand. Änderungen gibt es nur mit Ihrer ausdrücklichen Zustimmung."),
+            (f"Sind Sie in {name} auch nachts und am Wochenende erreichbar?", "Ja, unser Notdienst ist 24 Stunden an 365 Tagen erreichbar. Mögliche Zuschläge nennen wir Ihnen vorab im Gesamtpreis.")]
+    title = f"Schlüsseldienst {name} | Notdienst 24h | ABA Darmstadt"
+    desc = fit_desc(lead)
+    near = [AREAS_ALL[(idx + k) % len(AREAS_ALL)] for k in range(1, 9)]
+    svc = "".join(f'<li><a href="/{s_[0]}/">{E(s_[1])}</a></li>' for s_ in SERVICES)
+    schema = locksmith_schema() + faq_schema(faqs)
+    body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
+<main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
+<h1>Schlüsseldienst <span class="acc">{E(name)}</span></h1><p class="lead">{E(lead)}</p><p>{tel_btn("btn big")}</p>
+{"".join(f"<p>{E(p)}</p>" for p in paras)}
+<h2>So läuft Ihr Einsatz in {E(name)}</h2>
+<ol class="steps"><li>Sie rufen an und sagen, wo Sie sind und welche Tür betroffen ist.</li><li>Wir nennen Ihnen den Festpreis und eine ehrliche Anfahrtszeit. Sie entscheiden in Ruhe.</li><li>Wir prüfen kurz Ihre Berechtigung und öffnen möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung und bezahlen erst nach erledigter Arbeit.</li></ol>
+<h2>Seriös und transparent</h2>
+<p>Wir kommen mobil aus Darmstadt (Standort: {E(CFG["dar_address"])}) zu Ihnen nach {E(name)}. Woran Sie einen fairen Schlüsseldienst erkennen, lesen Sie im Ratgeber <a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Kosten und Abzocke erkennen</a>. Alle Einsätze in Darmstadt selbst finden Sie unter <a href="/einsatzgebiet/">Einsatzgebiet</a>.</p>
+<h2>Leistungen in {E(name)}</h2><ul>{svc}</ul>
+<h2>Häufige Fragen zu {E(name)}</h2>{faq_html(faqs)}
+<div class="cta"><h3>Jetzt in {E(name)} Hilfe holen</h3><p class="muted">Festpreis vorab, 24 Stunden erreichbar.</p><p>{tel_btn("btn big")}</p></div>
+<h2>Weitere Orte in der Nähe</h2><p class="chips">{"".join(tlink(x) for x in near)}</p></main>""" + footer()
+    add(f"/schluesseldienst-{slug}/", body, "0.7")
+
 # ---------- Einsatzgebiet ----------
 body = head("Einsatzgebiet Darmstadt und Umgebung | ABA Schlüsseldienst", "Einsatzgebiet des Schlüsseldienstes Darmstadt: alle Stadtteile und über 25 Orte im Umland. Notdienst 24h, Festpreis vorab am Telefon, Standort Karlstraße 47.", "/einsatzgebiet/", locksmith_schema()) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › Einsatzgebiet</nav>
 <h1>Einsatzgebiet: <span class="acc">Darmstadt</span> und Umgebung</h1>
 <p class="lead">Wir sind mobil in ganz Darmstadt und im Umland im Einsatz.</p>
 <h2>Stadtteile</h2><p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
-<h2>Umland</h2><p class="chips">{"".join(f"<span>{E(n)}</span>" for n in AREAS_ALL)}</p>
+<h2>Umland</h2><p class="chips">{"".join(tlink(n) for n in AREAS_ALL)}</p>
 <p>Nicht dabei? Rufen Sie uns an, wir klären am Telefon, ob und wann wir bei Ihnen sein können: {tel_btn("btn")}</p></main>""" + footer()
 add("/einsatzgebiet/", body, "0.8")
 
