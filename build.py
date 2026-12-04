@@ -403,16 +403,20 @@ for t in TOPICS:
 IMP = f"""
 <main class="wrap article"><h1>Impressum</h1>
 <h2>Angaben gemäß § 5 DDG</h2>
-<p>{E(CFG['company'])}<br>Sitz der Gesellschaft: {E(CFG['hq_street'])}, {E(CFG['hq_zip'])} {E(CFG['hq_city'])}</p>
+<p>ABA Schlüssel u. Sicherheitstechnik Güler GmbH<br>Kelterstr. 1<br>76227 Karlsruhe</p>
 <p>Standort Darmstadt:<br>{E(CFG['dar_street'])}, {E(CFG['dar_zip'])} {E(CFG['dar_city'])}</p>
-<p>Telefon: {E(PHONE)}<br>E-Mail: {E(CFG['email'])}</p>
-<p>Handelsregister, Registergericht und USt-IdNr.: <b>[TODO: Angaben der ABA Schlüssel- &amp; Sicherheitstechnik Güler GmbH einsetzen]</b></p>
-<h2>Vertretungsberechtigt</h2>
-<p>Das Unternehmen wird vertreten durch Selim Güler. <b>[TODO: Funktion prüfen, z. B. Geschäftsführer]</b></p>
-<h2>Berufshaftpflichtversicherung</h2>
-<p>Es besteht eine Berufshaftpflichtversicherung für Schlüsseldienstleistungen. Details werden auf Anfrage gerne mitgeteilt.</p>
+<h2>Vertreten durch</h2>
+<p>Selim Güler <b>[TODO: Funktion ergänzen, z. B. Geschäftsführer]</b></p>
+<h2>Kontakt</h2>
+<p>Telefon: 0721 / 41960<br>E-Mail: info@schluessel-aba.de<br>Web: www.schluessel-aba.de</p>
+<h2>Registereintrag</h2>
+<p>Eintragung im Handelsregister<br>Registergericht: Mannheim<br>Registernummer: HRB 730581</p>
+<h2>Umsatzsteuer-ID</h2>
+<p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz:<br>DE 318375213</p>
+<h2>Wirtschafts-ID</h2>
+<p>34410/00164</p>
 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-<p>{E(CFG['company'])}<br>{E(CFG['dar_street'])}, {E(CFG['dar_zip'])} {E(CFG['dar_city'])}</p>
+<p>Selim Güler<br>ABA Schlüssel u. Sicherheitstechnik Güler GmbH<br>Kelterstr. 1, 76227 Karlsruhe</p>
 <h2>Streitschlichtung</h2>
 <p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 <h2>Haftung für Inhalte</h2>
