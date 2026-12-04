@@ -131,7 +131,7 @@ def footer():
 <p><a class="fl" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a><br><a class="fl" href="mailto:{E(CFG['email'])}">{ICON_MAIL}<span>{E(CFG['email'])}</span></a></p>
 <p class="small">Standort Darmstadt:<br>{E(CFG['dar_address'])}<br>Mobiler Einsatz im ganzen Raum Darmstadt</p></div>
 <div><h3>Einzugsgebiete</h3><ul class="cols2"><li><a href="/einsatzgebiet/">Darmstadt</a></li>{dist}{towns}</ul></div>
-<div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="/agb/">AGB</a></li></ul></div>
+<div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
 </div>
 <div class="wrap fbottom"><p>© {datetime.date.today().year} {E(CFG['brand'])} Darmstadt · Alle Rechte vorbehalten.</p><p class="made">Made by <a href="https://marketing.loyalst.de" target="_blank" rel="noopener">LOYALST</a></p></div></footer>
 <a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">{ICON_PHONE}</a>
@@ -466,8 +466,6 @@ def _ds_html():
                 out += (f"<p>{E(CFG['company'])}<br>{E(CFG['hq_street'])}<br>{E(CFG['hq_zip'])} {E(CFG['hq_city'])}<br>Deutschland<br>"
                         f"Tel.: {E(PHONE)}<br>E-Mail: {E(CFG['email'])}</p>"
                         f"<p>Standort Darmstadt: {E(CFG['dar_address'])}</p>")
-            elif p == "@TODO_VERCEL":
-                out += "<p><b>[TODO: Auftragsverarbeitungsvertrag mit Vercel abschließen und prüfen]</b></p>"
             else:
                 out += f"<p>{E(p)}</p>"
     return out + "</main>"
@@ -475,10 +473,7 @@ DS = _ds_html()
 body = head("Datenschutzerklärung", "Datenschutzerklärung", "/datenschutz/", noindex=True) + header() + DS + footer()
 add("/datenschutz/", body, index=False)
 
-body = head("Allgemeine Geschäftsbedingungen", "AGB", "/agb/", noindex=True) + header() + """
-<main class="wrap article"><h1>AGB</h1>
-<p><b>[TODO: AGB der Hauptseite übernehmen und anpassen.]</b></p></main>""" + footer()
-add("/agb/", body, index=False)
+
 
 # ---------- 404 ----------
 add("/404.html", head("Seite nicht gefunden", "Seite nicht gefunden", "/404.html", noindex=True) + header() +
