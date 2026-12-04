@@ -8,5 +8,9 @@
   "hq_street": "Kelterstr. 1",
   "hq_zip": "76227",
   "hq_city": "Karlsruhe",
-  "hq_address": "Kelterstr. 1, 76227 Karlsruhe"
+  "hq_address": "Kelterstr. 1, 76227 Karlsruhe",
+  "dar_street": "Karlstraße 47",
+  "dar_zip": "64283",
+  "dar_city": "Darmstadt",
+  "dar_address": "Karlstraße 47, 64283 Darmstadt"
 }

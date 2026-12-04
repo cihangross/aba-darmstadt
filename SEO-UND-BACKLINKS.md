@@ -19,8 +19,8 @@
 ## Backlink-Plan (nur legitime Quellen)
 **Sofort (1 bis 2 Tage)**
 - **Karlsruher Hauptseite verlinkt auf Darmstadt:** Ein Link "Weitere Standorte" auf `schluessel-aba.de` ist der stärkste und sauberste erste Backlink, weil dieselbe Firma dahintersteht. Bitte als normalen Textlink, nicht nur als Logo.
-- Branchenverzeichnisse mit identischen Firmendaten (Name, Adresse Karlsruhe, Telefon): Gelbe Seiten, Das Örtliche, 11880, GoLocal, Yelp, Cylex
-- Google-Unternehmensprofil als Servicegebiet-Profil für Karlsruhe, Darmstadt als Einsatzgebiet (keine Adresse in Darmstadt eintragen)
+- Branchenverzeichnisse mit identischen Firmendaten (Name, Adresse Karlstraße 47 Darmstadt, Telefon): Gelbe Seiten, Das Örtliche, 11880, GoLocal, Yelp, Cylex
+- Google-Unternehmensprofil für den Darmstädter Standort (Karlstraße 47), nur wenn der Standort real betrieben wird. Details: PORTALE-UND-OUTREACH.md
 
 **Kurzfristig (Wochen)**
 - IHK und Handwerkskammer-Mitgliedseintrag, falls vorhanden

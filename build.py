@@ -69,11 +69,18 @@ FAQ = [
     ("Was kostet eine Türöffnung?", "Den Preis nennen wir vorab am Telefon als Festpreis. Er richtet sich nach Art der Tür, Uhrzeit und Aufwand. Änderungen gibt es nur mit Ihrer ausdrücklichen Zustimmung."),
     ("Sind Sie rund um die Uhr erreichbar?", "Ja, unser Notdienst ist 24 Stunden an 365 Tagen im Jahr erreichbar."),
     ("Beschädigen Sie beim Öffnen die Tür?", "Wir öffnen zunächst immer zerstörungsfrei. Ist das technisch nicht möglich, besprechen wir die Alternativen mit Ihnen, bevor wir weiterarbeiten."),
-    ("Haben Sie ein Ladengeschäft in Darmstadt?", "Nein. Unser Hauptsitz ist in Karlsruhe. Für Einsätze in Darmstadt und Umgebung sind wir mobil im Einsatz. Wir sagen Ihnen am Telefon offen, wie und wann wir bei Ihnen sind."),
+    ("Wo finde ich Sie in Darmstadt?", "Unser Standort in Darmstadt ist die Karlstraße 47, 64283 Darmstadt. Die meisten Einsätze laufen mobil bei Ihnen vor Ort. Wenn Sie vorbeikommen möchten, vereinbaren Sie bitte vorher telefonisch einen Termin."),
 ]
 
 from posts import POSTS
 from topics import TOPICS
+from deepen import DEEPEN
+
+def fit_desc(d):
+    for suf in (" Praxistipps vom Schlüsseldienst in Darmstadt.", " Festpreis vorab, Notdienst 24h."):
+        if len(d) < 128 and len(d + suf) <= 158:
+            d += suf
+    return d
 
 def tel_btn(cls="btn"):
     return f'<a class="{cls}" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a>'
@@ -107,7 +114,7 @@ def footer():
     return f"""<footer><div class="wrap fgrid">
 <div><h3>{E(CFG['brand'])} – Darmstadt</h3>
 <p><a class="fl" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a><br><a class="fl" href="mailto:{E(CFG['email'])}">{ICON_MAIL}<span>{E(CFG['email'])}</span></a></p>
-<p class="small">Mobiler Einsatz im Raum Darmstadt<br>Hauptsitz: {E(CFG['hq_address'])}</p></div>
+<p class="small">Standort Darmstadt:<br>{E(CFG['dar_address'])}<br>Mobiler Einsatz im ganzen Raum Darmstadt</p></div>
 <div><h3>Einzugsgebiete</h3><ul class="cols2"><li><a href="/einsatzgebiet/">Darmstadt</a></li>{dist}{towns}</ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li><li><a href="/agb/">AGB</a></li></ul></div>
 </div>
@@ -120,6 +127,8 @@ def footer():
 def locksmith_schema():
     d = {"@context": "https://schema.org", "@type": "Locksmith", "name": CFG["brand"] + " Darmstadt",
          "url": DOMAIN + "/", "logo": DOMAIN + "/logo.png", "image": DOMAIN + "/og.png", "telephone": TEL, "email": CFG["email"],
+         "address": {"@type": "PostalAddress", "streetAddress": CFG["dar_street"], "postalCode": CFG["dar_zip"],
+                     "addressLocality": CFG["dar_city"], "addressRegion": "Hessen", "addressCountry": "DE"},
          "areaServed": [{"@type": "City", "name": "Darmstadt"}] + [{"@type": "City", "name": n} for n in AREAS_ALL],
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
               "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
@@ -200,7 +209,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <p class="chips">{"".join(f'<span>{E(n)}</span>' for n in NEARBY)}</p>
 <p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
-<p class="muted">{E(CFG['company'])} hat den Hauptsitz in {E(CFG['hq_city'])} und ist mit mobilen Einsätzen auch im Raum Darmstadt tätig. Wir haben kein Ladengeschäft in Darmstadt und sagen Ihnen das lieber offen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen.</p></div></section>
+<p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div></section>
 <section class="s"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
 <div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
 """ + footer()
@@ -240,22 +249,32 @@ for slug, name, short, paras, bullets in SERVICES:
     add(f"/{slug}/", body, "0.9")
 
 # ---------- Ortsseiten ----------
+from districts_content import D as DC
 for slug, name, area, intro in DISTRICTS:
+    c = DC[slug]
     title = f"Schlüsseldienst {name} | Notdienst 24h | ABA Darmstadt"
-    desc = f"Schlüsseldienst in Darmstadt-{name}: Türöffnung, Schlosswechsel und Notdienst rund um die Uhr. Festpreis vorab am Telefon."
-    svc = "".join(f'<li><a href="/{s[0]}/">{E(s[1])}</a></li>' for s in SERVICES)
+    desc = f"Schlüsseldienst {name} in Darmstadt: Notdienst 24h, Türöffnung ohne Schaden, Schlosswechsel. Festpreis vorab am Telefon. Standort Karlstraße 47."
+    svc = "".join(f'<li><a href="/{s_[0]}/">{E(s_[1])}</a></li>' for s_ in SERVICES)
     others = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS if d[0] != slug)
-    body = head(title, desc, f"/schluesseldienst-{slug}/", locksmith_schema()) + header() + f"""
+    secs = "".join(f"<h2>{E(h)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for h, ps in c["sections"])
+    schema = locksmith_schema() + faq_schema(c["faq"])
+    body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
-<h1>Schlüsseldienst <span class="acc">{E(name)}</span></h1><p class="lead">Notdienst für {E(area)}: Festpreis vorab, Öffnung möglichst ohne Schaden.</p><p>{tel_btn("btn big")}</p>
-<p>{E(intro)}</p>
-<p>Wir sind mobil im Einsatz und nennen Ihnen am Telefon eine verbindliche Anfahrtszeit für {E(name)}. Hauptsitz unseres Unternehmens ist {E(CFG['hq_city'])}; ein Ladengeschäft in {E(name)} gibt es nicht.</p>
+<h1>Schlüsseldienst <span class="acc">{E(name)}</span></h1><p class="lead">{E(c["lead"])}</p><p>{tel_btn("btn big")}</p>
+{"".join(f"<p>{E(p)}</p>" for p in c["intro"])}
+{secs}
+<h2>So läuft Ihr Einsatz in {E(name)}</h2>
+<ol class="steps"><li>Sie rufen an und sagen, wo Sie sind und welche Tür betroffen ist.</li><li>Wir nennen Ihnen den Festpreis und die Anfahrtszeit. Sie entscheiden in Ruhe.</li><li>Wir prüfen kurz Ihre Berechtigung und öffnen möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung und bezahlen erst nach erledigter Arbeit.</li></ol>
+<h2>Ihre Sicherheit steht im Vordergrund</h2>
+<p>Seriös erkennen Sie uns daran, dass wir den Preis vorher nennen, uns Ihre Berechtigung zeigen lassen und Änderungen nur mit Ihrer ausdrücklichen Zustimmung vornehmen. Unseren Standort in Darmstadt finden Sie in der {E(CFG["dar_address"])}. Hintergründe lesen Sie im Ratgeber <a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Kosten und Abzocke erkennen</a>.</p>
 <h2>Leistungen in {E(name)}</h2><ul>{svc}</ul>
+<h2>Häufige Fragen zu {E(name)}</h2>{faq_html(c["faq"])}
+<div class="cta"><h3>Jetzt in {E(name)} Hilfe holen</h3><p class="muted">Festpreis vorab, 24 Stunden erreichbar.</p><p>{tel_btn("btn big")}</p></div>
 <h2>Weitere Stadtteile</h2><p class="chips">{others}</p></main>""" + footer()
     add(f"/schluesseldienst-{slug}/", body, "0.8")
 
 # ---------- Einsatzgebiet ----------
-body = head("Einsatzgebiet Darmstadt und Umgebung | ABA Schlüsseldienst", "Alle Stadtteile und Orte, in denen wir als Schlüsseldienst im Raum Darmstadt im Einsatz sind.", "/einsatzgebiet/", locksmith_schema()) + header() + f"""
+body = head("Einsatzgebiet Darmstadt und Umgebung | ABA Schlüsseldienst", "Einsatzgebiet des Schlüsseldienstes Darmstadt: alle Stadtteile und über 25 Orte im Umland. Notdienst 24h, Festpreis vorab am Telefon, Standort Karlstraße 47.", "/einsatzgebiet/", locksmith_schema()) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › Einsatzgebiet</nav>
 <h1>Einsatzgebiet: <span class="acc">Darmstadt</span> und Umgebung</h1>
 <p class="lead">Wir sind mobil in ganz Darmstadt und im Umland im Einsatz.</p>
@@ -265,12 +284,13 @@ body = head("Einsatzgebiet Darmstadt und Umgebung | ABA Schlüsseldienst", "Alle
 add("/einsatzgebiet/", body, "0.8")
 
 # ---------- Kontakt ----------
-body = head("Kontakt | ABA Schlüsseldienst Darmstadt Notdienst", "Notdienst 24/7 erreichbar. Rufen Sie uns an für Festpreis und Anfahrtszeit im Raum Darmstadt.", "/kontakt/", locksmith_schema()) + header() + f"""
+body = head("Kontakt | ABA Schlüsseldienst Darmstadt Notdienst", "Kontakt zu ABA Schlüsseldienst Darmstadt: Notdienst 24/7, Festpreis vorab am Telefon, Standort Karlstraße 47, 64283 Darmstadt.", "/kontakt/", locksmith_schema()) + header() + f"""
 <main class="wrap article"><h1>Kontakt</h1>
 <p class="lead">Im Notfall bitte anrufen. Wir sind 24 Stunden an 365 Tagen erreichbar.</p><p>{tel_btn("btn big")}</p>
 <p>E-Mail: <a href="mailto:{E(CFG['email'])}">{E(CFG['email'])}</a></p>
-<p>{E(CFG['company'])}<br>Hauptsitz: {E(CFG['hq_address'])}</p>
-<p>Einsatzgebiet Darmstadt: mobiler Service, kein Ladengeschäft vor Ort.</p></main>""" + footer()
+<p><b>Standort Darmstadt</b><br>{E(CFG['company'])}<br>{E(CFG['dar_street'])}<br>{E(CFG['dar_zip'])} {E(CFG['dar_city'])}</p>
+<p>Unternehmenssitz: {E(CFG['hq_address'])}</p>
+<p>Die meisten Einsätze fahren wir mobil zu Ihnen im ganzen Raum Darmstadt. Für einen Besuch vor Ort bitten wir um eine kurze Terminabsprache per Telefon.</p></main>""" + footer()
 add("/kontakt/", body, "0.6")
 
 # ---------- Ratgeber (im Hauptmenue, auf Startseite, im Footer) ----------
@@ -304,9 +324,9 @@ for p in POSTS:
         "author": {"@type": "Organization", "name": CFG["company"]},
         "publisher": {"@type": "Organization", "name": CFG["company"]},
         "mainEntityOfPage": f"{DOMAIN}/ratgeber/{p['slug']}/"}, ensure_ascii=False) + "</script>"
-    body = head(p["title"] + " | ABA Ratgeber", p["desc"], f"/ratgeber/{p['slug']}/", schema) + header() + f"""
+    body = head(p["title"] + " | ABA Ratgeber", fit_desc(p["desc"]), f"/ratgeber/{p['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/ratgeber/">Ratgeber</a></nav>
-<h1>{E(p["title"])}</h1>{render_body(p["body"])}
+<h1>{E(p["title"])}</h1>{render_body(p["body"])}{render_body(DEEPEN.get(p["slug"], []))}
 <div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
 <h2>Einsatzorte in Darmstadt</h2><p class="chips">{dist}</p>
 <h2>Weitere Artikel</h2><ul>{more}</ul></main>""" + footer()
@@ -321,9 +341,9 @@ for t in TOPICS:
         "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "de", "about": {"@type": "City", "name": "Darmstadt"},
         "author": {"@type": "Organization", "name": CFG["company"]}, "publisher": {"@type": "Organization", "name": CFG["company"]},
         "mainEntityOfPage": f"{DOMAIN}/darmstadt/{t['slug']}/"}, ensure_ascii=False) + "</script>"
-    body = head(t["title"] + " | ABA Darmstadt", t["desc"], f"/darmstadt/{t['slug']}/", schema) + header() + f"""
+    body = head(t["title"] + " | ABA Darmstadt", fit_desc(t["desc"]), f"/darmstadt/{t['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/{svc[0]}/">{E(svc[1])}</a></nav>
-<h1>{E(t["title"])}</h1>{render_body(t["body"])}
+<h1>{E(t["title"])}</h1>{render_body(t["body"])}{render_body(DEEPEN.get(t["slug"], []))}
 <div class="cta"><b>Hilfe in Darmstadt?</b><br>Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a>. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
 <h2>Das könnte Sie auch interessieren</h2><ul>{more}</ul></main>""" + footer()
     add(f"/darmstadt/{t['slug']}/", body, "0.7")
@@ -331,7 +351,8 @@ for t in TOPICS:
 # ---------- Impressum / Datenschutz ----------
 body = head("Impressum", "Impressum", "/impressum/", noindex=True) + header() + f"""
 <main class="wrap article"><h1>Impressum</h1>
-<p>{E(CFG['company'])}<br>{E(CFG['hq_street'])}<br>{E(CFG['hq_zip'])} {E(CFG['hq_city'])}</p>
+<p>{E(CFG['company'])}<br>Sitz der Gesellschaft: {E(CFG['hq_street'])}, {E(CFG['hq_zip'])} {E(CFG['hq_city'])}</p>
+<p>Standort Darmstadt:<br>{E(CFG['dar_street'])}, {E(CFG['dar_zip'])} {E(CFG['dar_city'])}</p>
 <p>Telefon: {E(PHONE)}<br>E-Mail: {E(CFG['email'])}</p>
 <p>Vertretungsberechtigt, Handelsregister, USt-IdNr.: <b>[TODO: aus dem Impressum der Hauptseite übernehmen]</b></p></main>""" + footer()
 add("/impressum/", body, index=False)

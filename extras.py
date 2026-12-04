@@ -3,7 +3,7 @@ NEW_SERVICES = [
     ("schluesselnotdienst-24h", "Schlüsselnotdienst 24h", "Rund um die Uhr erreichbar: nachts, am Wochenende und an Feiertagen im Raum Darmstadt.",
      ["Ausgesperrt wird man selten zu Bürozeiten. Unser Notdienst ist deshalb 24 Stunden an 365 Tagen erreichbar, auch nachts, am Wochenende und an Feiertagen.",
       "Am Telefon klären wir kurz Ihre Lage und nennen Ihnen den Festpreis inklusive Anfahrt und möglicher Zuschläge. Erst wenn Sie zusagen, kommen wir los.",
-      "Wir kommen mobil zu Ihnen. Ein Ladengeschäft in Darmstadt haben wir nicht, unser Hauptsitz ist in Karlsruhe. Die Anfahrtszeit nennen wir Ihnen ehrlich vorab."],
+      "Wir kommen mobil zu Ihnen. Unser Standort in Darmstadt ist die Karlstraße 47, 64283 Darmstadt. Die Anfahrtszeit nennen wir Ihnen ehrlich vorab."],
      ["Nachts und am Wochenende erreichbar", "Festpreis vorab", "Schonende Öffnung", "Rechnung nach dem Einsatz"]),
     ("abgebrochener-schluessel", "Abgebrochener Schlüssel im Schloss", "Schlüssel abgebrochen und Rest steckt im Zylinder? Wir entfernen ihn und öffnen die Tür.",
      ["Ein abgebrochener Schlüssel steckt oft noch teilweise im Zylinder und blockiert ihn. Versuchen Sie nicht, ihn mit Zange oder Draht herauszuziehen, sonst schieben Sie ihn tiefer hinein.",
@@ -55,7 +55,7 @@ EXTRA = {
   darmstadt="Wir sind im gesamten Darmstädter Stadtgebiet und im Umland im Einsatz. Die Anfahrtszeit nennen wir Ihnen am Telefon, abhängig von Tageszeit und Auslastung.",
   faq=[("Gibt es Zuschläge nachts oder am Wochenende?", "Das kann sein. Wir nennen Ihnen den Gesamtpreis vorab, damit Sie keine Überraschung erleben."),
        ("Wie schnell sind Sie da?", "Das hängt von Ihrem Standort und der Auslastung ab. Die Anfahrtszeit nennen wir ehrlich am Telefon."),
-       ("Haben Sie ein Büro in Darmstadt?", "Nein, wir sind mobil im Einsatz, der Hauptsitz ist in Karlsruhe.")]),
+       ("Wo finde ich Sie in Darmstadt?", "In der Karlstraße 47, 64283 Darmstadt. Die meisten Einsätze fahren wir mobil zu Ihnen. Für einen Besuch bitte vorher telefonisch einen Termin vereinbaren.")]),
  "abgebrochener-schluessel": dict(
   when=["Der Schlüssel ist beim Drehen abgebrochen.", "Ein Teil des Schlüssels steckt noch im Zylinder.", "Der Schlüssel hat sich verbogen und lässt sich nicht mehr drehen.", "Sie haben schon versucht, den Rest herauszuziehen."],
   darmstadt="In Darmstadt entfernen wir abgebrochene Schlüssel an Wohnungs-, Haus- und Kellertüren, auch in Mehrfamilienhäusern.",

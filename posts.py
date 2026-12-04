@@ -33,7 +33,7 @@ POSTS = [
     "Vor Ort wird sofort das Aufbohren verlangt, ohne eine zerstörungsfreie Öffnung zu versuchen.",
     "Es soll Bargeld ohne Rechnung bezahlt werden."],
    ("h2", "Gut zu wissen für Darmstadt"),
-   "Viele Einträge im Branchenbuch und bei Google wirken, als säße der Anbieter direkt in Darmstadt, obwohl er aus einer anderen Stadt anfährt. Das ist nicht automatisch unseriös, entscheidend ist, dass Ihnen Firmensitz, Preis und Anfahrtszeit offen genannt werden. Wir sagen es selbst klar: Unser Hauptsitz ist in Karlsruhe, in Darmstadt sind wir mobil im Einsatz.",
+   "Prüfen Sie bei jedem Anbieter, ob Firmenname, Adresse und Telefonnummer im Impressum der Website zusammenpassen, und fragen Sie am Telefon nach Preis, Anfahrtszeit und Standort. Seriöse Anbieter nennen das offen. Unseren Standort in Darmstadt finden Sie in der Karlstraße 47, 64283 Darmstadt, den Unternehmenssitz in Karlsruhe.",
    "Zahlen Sie erst nach erledigter Arbeit und lassen Sie sich eine ordentliche Rechnung geben. Bei Streit können Sie sich bei der Verbraucherzentrale beraten lassen."]),
 
  dict(slug="einbruchschutz-wohnungstuer-darmstadt", svc="einbruchschutz",
