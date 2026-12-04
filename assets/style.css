@@ -255,3 +255,14 @@ details p{margin:0;padding:0 18px 16px}
 .plinks{gap:5px 10px}
 .plinks a{padding:7px 10px;font-size:.86rem;border-radius:10px}
 .who-t p{margin-top:0}
+
+/* Bewertungen */
+.revs{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+.rev{margin:0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;display:flex;flex-direction:column;gap:14px}
+.rev .rq{font-size:3rem;line-height:.6;color:var(--amber);font-weight:800;height:22px}
+.rev blockquote{margin:0;color:var(--text);line-height:1.6}
+.rev figcaption{margin-top:auto;color:var(--amber);font-weight:700;font-size:.95rem}
+@media(max-width:700px){.rev{padding:18px;border-radius:16px}}
+@media(min-width:900px){.revs{grid-template-columns:repeat(3,1fr);gap:18px}}
+.rev{gap:8px}
+.rev .rq{display:block;font-family:Georgia,"Times New Roman",serif;font-size:3.2rem;line-height:1;height:34px;overflow:hidden;color:var(--amber)}
