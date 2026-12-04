@@ -230,8 +230,8 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | A
 <p class="chips">{"".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS)}</p>
 <p class="chips">{"".join(tlink(n) for n in NEARBY)}</p>
 <p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
-<section class="s alt"><div class="wrap"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
-<p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div></section>
+<section class="s alt"><div class="wrap who"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
+<div class="who-t"><p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div><div class="vis who-v"><div class="art photo"><img src="/team.jpg" alt="Das Team von ABA Schlüsseldienst" width="1000" height="655" loading="lazy"></div></div></div></section>
 <section class="s"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
 <div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
 """ + footer()
@@ -435,6 +435,7 @@ for _f in ("logo.png", "favicon.ico", "favicon-32.png", "favicon-192.png", "appl
     shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
 shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
 shutil.copy(os.path.join(ROOT, "assets", "hero-team.jpg"), os.path.join(OUT, "hero-team.jpg"))
+shutil.copy(os.path.join(ROOT, "assets", "team.jpg"), os.path.join(OUT, "team.jpg"))
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for p, pr in sitemap:
