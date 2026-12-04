@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.schluessel-aba-darmstadt.de/sitemap.xml
+Sitemap: https://schluesseldienst-darmstadt.vercel.app/sitemap.xml
