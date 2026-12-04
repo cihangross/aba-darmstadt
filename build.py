@@ -141,7 +141,11 @@ def footer():
 
 def locksmith_schema():
     d = {"@context": "https://schema.org", "@type": "Locksmith", "name": CFG["brand"] + " Darmstadt",
+         "@id": DOMAIN + "/#business", "legalName": CFG["company"], "foundingDate": "1995",
          "url": DOMAIN + "/", "logo": DOMAIN + "/logo.png", "image": DOMAIN + "/og.png", "telephone": TEL, "email": CFG["email"],
+         "slogan": "Festpreis vorab, zerstörungsfrei, 24h Notdienst",
+         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Leistungen Schlüsseldienst Darmstadt", "itemListElement": [
+             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": x[1], "url": DOMAIN + "/" + x[0] + "/"}} for x in SERVICES]},
          "address": {"@type": "PostalAddress", "streetAddress": CFG["dar_street"], "postalCode": CFG["dar_zip"],
                      "addressLocality": CFG["dar_city"], "addressRegion": "Hessen", "addressCountry": "DE"},
          "areaServed": [{"@type": "City", "name": "Darmstadt"}] + [{"@type": "City", "name": n} for n in AREAS_ALL],
@@ -210,8 +214,8 @@ TRUST = "".join(f'<div class="tcard"><span class="ti">{ic}</span><b>{t}</b><smal
 svc_cards = "".join(f'<a class="card" href="/{x[0]}/"><h3>{E(x[1])}</h3><p>{E(x[2])}</p><span class="more">Mehr erfahren →</span></a>' for x in SERVICES)
 MAIL = f'mailto:{CFG["email"]}?subject=Anfrage%20Schl%C3%BCsseldienst%20Darmstadt'
 home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis am Telefon | ABA",
-            "Schlüsseldienst für Darmstadt und Umgebung: 24h Notdienst, Türöffnung ohne Schaden, Festpreis vorab am Telefon. Jetzt anrufen.",
-            "/", locksmith_schema() + faq_schema(FAQ)) + header() + f"""
+            "Schlüsseldienst Darmstadt: 24h Notdienst, Türöffnung ohne Schaden, Schlosswechsel, Autoöffnung. Festpreis vorab, Anfahrt 19,- €. Familienbetrieb seit 1995.",
+            "/", '<link rel="preload" as="image" href="/hero-team.jpg" fetchpriority="high">' + locksmith_schema() + faq_schema(FAQ)) + header() + f"""
 <section class="hero"><div class="wrap hero-grid"><div>
 <p class="pill">{ICON_PIN}<span>Darmstadt · Südhessen · Notdienst</span></p>
 <h1>Schlüsseldienst <span class="acc">Darmstadt</span></h1>
@@ -426,7 +430,7 @@ IMP = f"""
 <p>ABA Schlüssel u. Sicherheitstechnik Güler GmbH<br>Kelterstr. 1<br>76227 Karlsruhe</p>
 <p>Standort Darmstadt:<br>{E(CFG['dar_street'])}, {E(CFG['dar_zip'])} {E(CFG['dar_city'])}</p>
 <h2>Vertreten durch</h2>
-<p>Selim Güler <b>[TODO: Funktion ergänzen, z. B. Geschäftsführer]</b></p>
+<p>Selim Güler, Geschäftsführer</p>
 <h2>Kontakt</h2>
 <p>Telefon: 0721 / 41960<br>E-Mail: info@schluessel-aba.de<br>Web: www.schluessel-aba.de</p>
 <h2>Registereintrag</h2>
@@ -496,6 +500,7 @@ shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.
 for _f in ("logo.png", "favicon.ico", "favicon-32.png", "favicon-192.png", "apple-touch-icon.png"):
     shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
 shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
+open(os.path.join(OUT, "abaindexnow7f3k29x1q8.txt"), "w").write("abaindexnow7f3k29x1q8")
 shutil.copy(os.path.join(ROOT, "assets", "hero-team.jpg"), os.path.join(OUT, "hero-team.jpg"))
 shutil.copy(os.path.join(ROOT, "assets", "team.jpg"), os.path.join(OUT, "team.jpg"))
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
