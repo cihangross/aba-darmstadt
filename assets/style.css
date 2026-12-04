@@ -216,3 +216,9 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .cta-box{margin:28px 0;padding:20px 18px;border:1px solid rgba(255,122,24,.45);border-radius:14px;background:linear-gradient(135deg,rgba(255,122,24,.14),rgba(255,122,24,.04))}
 .cta-box b{display:block;font-size:1.15rem;margin-bottom:6px}
 .cta-box p{margin:0 0 14px}
+
+.who{row-gap:0}
+.who .eyebrow{margin-bottom:4px}
+.who h2{margin:0 0 4px}
+.who-t,.who-v{margin-top:18px}
+@media(min-width:900px){.who-v{margin-top:0}.who-t{margin-top:14px}}

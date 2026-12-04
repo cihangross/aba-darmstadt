@@ -51,6 +51,7 @@ SERVICES = [
 
 from extras import NEW_SERVICES, EXTRA
 from service_long import L as SLONG
+from seo_meta import SVC_META, KW, place_meta
 SERVICES += NEW_SERVICES
 
 DISTRICTS = [
@@ -272,8 +273,10 @@ for slug, name, short, paras, bullets in SERVICES:
         "description": short, "areaServed": {"@type": "City", "name": "Darmstadt"},
         "provider": {"@type": "Locksmith", "name": CFG["brand"], "telephone": TEL, "url": DOMAIN + "/"}}, ensure_ascii=False) + "</script>"
     schema = locksmith_schema() + svc_schema + (faq_schema(faqs) if faqs else "")
-    title = f"{name} Darmstadt | ABA Schlüsseldienst 24h"
-    body = head(title, f"{name} in Darmstadt und Umgebung: {short}", f"/{slug}/", schema) + header() + f"""
+    title, sdesc = SVC_META[slug]
+    kw = KW[slug]
+    place_links = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(kw)} {E(d[1])}</a>' for d in DISTRICTS) + "".join(f'<a href="/schluesseldienst-{TOWN_SLUG[n]}/">{E(kw)} {E(n)}</a>' for n in AREAS_ALL)
+    body = head(title, sdesc, f"/{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › {E(name)}</nav>
 <h1>{E(name)} in <span class="acc">Darmstadt</span></h1><p class="lead">{E(short)}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in paras)}
@@ -283,7 +286,7 @@ for slug, name, short, paras, bullets in SERVICES:
 <div class="cta-box"><b>Jetzt Klarheit statt Warten</b><p>Ein Anruf genügt: Sie erfahren Preis und Ankunftszeit, bevor wir losfahren. Anfahrt 19,-&nbsp;€, zerstörungsfrei wo möglich.</p>{tel_btn("btn big")}</div>
 <h2>So läuft es ab</h2><ol class="steps"><li>Sie rufen an und schildern die Lage.</li><li>Sie erfahren den Festpreis und die Anfahrtszeit.</li><li>Wir erledigen die Arbeit möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung.</li></ol>
 {faq_block}
-<h2>Einsatzorte</h2><p>{E(name)} bieten wir in ganz Darmstadt an, unter anderem in {E(", ".join(d[1] for d in DISTRICTS))} sowie in {E(", ".join(NEARBY[:4]))} und weiteren Orten.</p>
+<h2>{E(name)} in Ihrem Stadtteil und Ihrer Gemeinde</h2><p>{E(name)} bieten wir in ganz Darmstadt und im Umland an. Wählen Sie Ihren Ort und sehen Sie, wie wir dort helfen:</p><p class="chips">{place_links}</p>
 {rel}<h2>Weitere Leistungen</h2><ul>{others}</ul></main>""" + footer()
     add(f"/{slug}/", body, "0.9")
 
@@ -291,9 +294,10 @@ for slug, name, short, paras, bullets in SERVICES:
 from districts_content import D as DC
 for slug, name, area, intro in DISTRICTS:
     c = DC[slug]
-    title = f"Schlüsseldienst {name} | Notdienst 24h | ABA Darmstadt"
-    desc = f"Schlüsseldienst {name} in Darmstadt: Notdienst 24h, Türöffnung ohne Schaden, Schlosswechsel. Festpreis vorab am Telefon. Standort Karlstraße 47."
-    svc = "".join(f'<li><a href="/{s_[0]}/">{E(s_[1])}</a></li>' for s_ in SERVICES)
+    didx = [d_[0] for d_ in DISTRICTS].index(slug)
+    title, desc = place_meta(name + " Darmstadt" if name != "Darmstadt-Mitte" else name, didx)
+    svc = "".join(f'<li><a href="/{s_[0]}/">{E(KW[s_[0]])} in {E(name)}</a></li>' for s_ in SERVICES)
+    ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in POSTS[didx % 10::10][:1] + POSTS[(didx + 3) % len(POSTS)::7][:2])
     others = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS if d[0] != slug)
     secs = "".join(f"<h2>{E(h)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for h, ps in c["sections"])
     schema = locksmith_schema() + faq_schema(c["faq"])
@@ -307,6 +311,7 @@ for slug, name, area, intro in DISTRICTS:
 <h2>Ihre Sicherheit steht im Vordergrund</h2>
 <p>Seriös erkennen Sie uns daran, dass wir den Preis vorher nennen, uns Ihre Berechtigung zeigen lassen und Änderungen nur mit Ihrer ausdrücklichen Zustimmung vornehmen. Unseren Standort in Darmstadt finden Sie in der {E(CFG["dar_address"])}. Hintergründe lesen Sie im Ratgeber <a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Kosten und Abzocke erkennen</a>.</p>
 <h2>Leistungen in {E(name)}</h2><ul>{svc}</ul>
+<h2>Ratgeber für {E(name)}</h2><ul>{ratg}</ul>
 <h2>Häufige Fragen zu {E(name)}</h2>{faq_html(c["faq"])}
 <div class="cta"><h3>Jetzt in {E(name)} Hilfe holen</h3><p class="muted">Festpreis vorab, 24 Stunden erreichbar.</p><p>{tel_btn("btn big")}</p></div>
 <h2>Weitere Stadtteile</h2><p class="chips">{others}</p></main>""" + footer()
@@ -319,10 +324,10 @@ for idx, n in enumerate(AREAS_ALL):
     faqs = [(f"Wie schnell sind Sie in {name}?", f"Die Anfahrtszeit hängt von Ihrem Standort und der Auslastung ab. Wir nennen Ihnen am Telefon eine ehrliche Zeit für {name}, bevor Sie sich entscheiden."),
             (f"Was kostet ein Schlüsseldienst in {name}?", "Den Preis nennen wir vorab als Festpreis. Er richtet sich nach Tür, Uhrzeit, Entfernung und Aufwand. Änderungen gibt es nur mit Ihrer ausdrücklichen Zustimmung."),
             (f"Sind Sie in {name} auch nachts und am Wochenende erreichbar?", "Ja, unser Notdienst ist 24 Stunden an 365 Tagen erreichbar. Mögliche Zuschläge nennen wir Ihnen vorab im Gesamtpreis.")]
-    title = f"Schlüsseldienst {name} | Notdienst 24h | ABA Darmstadt"
-    desc = fit_desc(lead)
+    title, desc = place_meta(name, idx + len(DISTRICTS))
     near = [AREAS_ALL[(idx + k) % len(AREAS_ALL)] for k in range(1, 9)]
-    svc = "".join(f'<li><a href="/{s_[0]}/">{E(s_[1])}</a></li>' for s_ in SERVICES)
+    svc = "".join(f'<li><a href="/{s_[0]}/">{E(KW[s_[0]])} in {E(name)}</a></li>' for s_ in SERVICES)
+    ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in [POSTS[(idx * 3 + k) % len(POSTS)] for k in range(3)])
     schema = locksmith_schema() + faq_schema(faqs)
     body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
@@ -333,6 +338,7 @@ for idx, n in enumerate(AREAS_ALL):
 <h2>Seriös und transparent</h2>
 <p>Wir kommen mobil aus Darmstadt (Standort: {E(CFG["dar_address"])}) zu Ihnen nach {E(name)}. Woran Sie einen fairen Schlüsseldienst erkennen, lesen Sie im Ratgeber <a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Kosten und Abzocke erkennen</a>. Alle Einsätze in Darmstadt selbst finden Sie unter <a href="/einsatzgebiet/">Einsatzgebiet</a>.</p>
 <h2>Leistungen in {E(name)}</h2><ul>{svc}</ul>
+<h2>Ratgeber für {E(name)}</h2><ul>{ratg}</ul>
 <h2>Häufige Fragen zu {E(name)}</h2>{faq_html(faqs)}
 <div class="cta"><h3>Jetzt in {E(name)} Hilfe holen</h3><p class="muted">Festpreis vorab, 24 Stunden erreichbar.</p><p>{tel_btn("btn big")}</p></div>
 <h2>Weitere Orte in der Nähe</h2><p class="chips">{"".join(tlink(x) for x in near)}</p></main>""" + footer()

@@ -40,3 +40,32 @@
 
 ## Ankertexte
 Mischen: Markenname ("ABA Schlüsseldienst"), URL, "Schlüsseldienst Darmstadt", "Türöffnung Darmstadt", "hier". Nicht überall denselben Keyword-Anker.
+
+## Backlink-Plan nach Seitentyp (Stand Dezember 2026)
+
+Wichtig: Nur echte, redaktionell vertretbare Links aufbauen. Gekaufte Linkpakete und Linkfarmen gefährden das Ranking und sind ein Risiko für die Domain.
+
+### Zielseiten und Ankertexte (variieren, nie 100 % identisch)
+| Zielseite | Marken-Anker | Themen-Anker | Nackte URL |
+|---|---|---|---|
+| Startseite | ABA Schlüsseldienst Darmstadt | Schlüsseldienst Darmstadt | Domain |
+| /tueroeffnung/ | Türöffnung bei ABA | Türöffnung Darmstadt | URL |
+| /schluesselnotdienst-24h/ | ABA Notdienst | Schlüsselnotdienst Darmstadt 24h | URL |
+| /einbruchschutz/ | ABA Beratung | Einbruchschutz Darmstadt | URL |
+| Stadtteil-/Ortsseiten | ABA in {Ort} | Schlüsseldienst {Ort} | URL |
+| Ratgeber-Artikel | Ratgeber von ABA | Titel des Artikels | URL |
+
+Faustregel: ca. 40 % Marke und nackte URL, ca. 40 % Themen-Anker mit Ort, ca. 20 % beschreibend ("hier", "mehr dazu").
+
+### Quellen, die sich lohnen (nach Priorität)
+1. **Eigene Kanäle der GmbH:** www.schluessel-aba.de (Standortseite Darmstadt verlinken), Google-Unternehmensprofil, Facebook, Instagram, LinkedIn, Xing. Alle mit identischen Firmendaten (NAP: Name, Adresse, Telefon).
+2. **Branchenverzeichnisse mit geprüftem Eintrag:** Das Örtliche, Gelbe Seiten, 11880, Yelp, Apple Karten, Bing Places, Hotfrog, Cylex. Immer dieselbe Schreibweise von Firmenname, Adresse und Telefonnummer.
+3. **Lokale Partner:** Hausverwaltungen, Handwerksbetriebe, Versicherungsmakler, Autohäuser und Praxen in Darmstadt, die auf eine Partnerseite verlinken können (Gegenleistung: Empfehlung auf der eigenen Seite).
+4. **Lokale Medien und Vereine:** Stadtteilportale, Vereine mit Sponsorenseite, Darmstadt-Foren, IHK/Handwerkskammer-Mitgliederverzeichnis, Innungen.
+5. **Inhalte mit Linkwert:** Gastbeiträge zu Einbruchschutz, Checkliste "Ausgesperrt? Das tun Sie jetzt" als PDF zum Verlinken, Hinweise der Polizeilichen Beratungsstelle als Quelle zitieren und selbst verlinken.
+6. **Kundenbewertungen:** Echte Bewertungen auf Google einholen (nach jedem Einsatz freundlich bitten). Keine gekauften oder erfundenen Bewertungen.
+
+### Interne Verlinkung (umgesetzt)
+- Jede Leistungsseite verlinkt auf alle Stadtteile und Orte mit Anker "Leistung + Ort".
+- Jede Orts- und Stadtteilseite verlinkt auf alle Leistungen mit Anker "Leistung in Ort" und auf drei passende Ratgeber.
+- Orte verlinken untereinander (Weitere Orte in der Nähe).
