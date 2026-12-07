@@ -567,6 +567,8 @@ for _f in ("logo.png", "favicon.ico", "favicon-32.png", "favicon-192.png", "appl
     shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
 shutil.copy(os.path.join(ROOT, "assets", "og.png"), os.path.join(OUT, "og.png"))
 open(os.path.join(OUT, "abaindexnow7f3k29x1q8.txt"), "w").write("abaindexnow7f3k29x1q8")
+# Google Search Console: Bestaetigungsdatei (URL-Praefix-Property)
+open(os.path.join(OUT, "googlef5d02153b86b20cd.html"), "w").write("google-site-verification: googlef5d02153b86b20cd.html")
 shutil.copy(os.path.join(ROOT, "assets", "hero-team.jpg"), os.path.join(OUT, "hero-team.jpg"))
 shutil.copy(os.path.join(ROOT, "assets", "team.jpg"), os.path.join(OUT, "team.jpg"))
 for _f in ("hero-480.webp", "hero-720.webp", "team-640.webp", "team-1000.webp", "logo-92.png"):
