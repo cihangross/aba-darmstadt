@@ -1,6 +1,19 @@
 {
   "trailingSlash": true,
   "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "schluesseldienst-darmstadt.vercel.app"
+        }
+      ],
+      "destination": "https://www.darmstadt-schluesseldienst.com/$1",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

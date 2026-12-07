@@ -7,7 +7,7 @@
 - Interne Verlinkung: Startseite → Leistungen und Stadtteile, Leistungen → Ratgeber und Darmstadt-Themen
 - Mobil-first, keine externen Skripte, schnelle Ladezeit
 - Sicherheits-Header und Cache in `vercel.json`
-- Die `*.vercel.app`-Adresse ist per Header auf noindex gestellt, damit sie nicht neben der echten Domain im Index landet
+- Die `schluesseldienst-darmstadt.vercel.app`-Adresse leitet per 301 (`vercel.json`) auf `https://www.darmstadt-schluesseldienst.com` weiter, damit sie nicht neben der echten Domain im Index landet
 
 ## Einmalig nach dem Livegang
 1. Domain in `config.json` eintragen, `python3 build.py` ausführen, pushen
