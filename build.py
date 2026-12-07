@@ -2,7 +2,7 @@
 """Statischer Seitengenerator: ABA Schlüsseldienst - Einsatzgebiet Darmstadt.
 Aufruf: python3 build.py  ->  schreibt alles nach ./public
 Alle Firmendaten stehen in config.json."""
-import json, os, shutil, html, datetime
+import json, os, shutil, html, datetime, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "public")
@@ -77,8 +77,9 @@ FAQ = [
 from posts import POSTS
 from posts2 import POSTS2
 from posts3 import POSTS3
+from posts4 import POSTS4
 from more import MORE
-POSTS = POSTS + POSTS2 + POSTS3
+POSTS = POSTS + POSTS2 + POSTS3 + POSTS4
 from topics import TOPICS
 import landing as LD
 from landings_a import LA
@@ -151,7 +152,7 @@ def footer():
 <p class="small">Standort Darmstadt:<br>{E(CFG['dar_address'])}<br>Mobiler Einsatz im ganzen Raum Darmstadt</p>
 <p class="small">Hauptsitz: <a href="{CFG['hq_url']}">{E(CFG['company'])}</a>, {E(CFG['hq_city'])}</p></div>
 <div><h3>Einzugsgebiete</h3><ul class="cols2"><li><a href="/einsatzgebiet/">Darmstadt</a></li>{dist}{towns}</ul></div>
-<div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
+<div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/seitenuebersicht/">Seitenübersicht</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
 </div>
 <div class="wrap fbottom"><p>© {datetime.date.today().year} {E(CFG['brand'])} Darmstadt · Alle Rechte vorbehalten.</p><p class="made">Made by <a href="https://marketing.loyalst.de" target="_blank" rel="noopener">LOYALST</a></p></div></footer>
 <a class="fab" href="tel:{TEL}" aria-label="Jetzt anrufen">{ICON_PHONE}</a>
@@ -338,7 +339,7 @@ for slug, name, area, intro in DISTRICTS:
     didx = [d_[0] for d_ in DISTRICTS].index(slug)
     title, desc = place_meta(name + " Darmstadt" if name != "Darmstadt-Mitte" else name, didx)
     svc = "".join(f'<li><a href="/{s_[0]}/">{E(KW[s_[0]])} in {E(name)}</a></li>' for s_ in SERVICES)
-    svc = f'<li><a href="/tuer-zugefallen-darmstadt/">Tür zugefallen in {E(name)}: Notöffnung</a></li>' + svc
+    svc = "".join(f'<li><a href="/{q["slug"]}/">{E(q["crumb"])} in {E(name)}</a></li>' for q in LANDS) + svc
     ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in POSTS[didx % 10::10][:1] + POSTS[(didx + 3) % len(POSTS)::7][:2])
     others = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS if d[0] != slug)
     secs = "".join(f"<h2>{E(h)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for h, ps in c["sections"])
@@ -369,7 +370,7 @@ for idx, n in enumerate(AREAS_ALL):
     title, desc = place_meta(name, idx + len(DISTRICTS))
     near = [AREAS_ALL[(idx + k) % len(AREAS_ALL)] for k in range(1, 9)]
     svc = "".join(f'<li><a href="/{s_[0]}/">{E(KW[s_[0]])} in {E(name)}</a></li>' for s_ in SERVICES)
-    svc = f'<li><a href="/tuer-zugefallen-darmstadt/">Tür zugefallen in {E(name)}: Notöffnung</a></li>' + svc
+    svc = "".join(f'<li><a href="/{q["slug"]}/">{E(q["crumb"])} in {E(name)}</a></li>' for q in LANDS) + svc
     ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in [POSTS[(idx * 3 + k) % len(POSTS)] for k in range(3)])
     schema = locksmith_schema() + faq_schema(faqs)
     body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
@@ -441,7 +442,7 @@ for p in POSTS:
     body = head(seo_title(p["title"]), fit_desc(p["desc"]), f"/ratgeber/{p['slug']}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/ratgeber/">Ratgeber</a></nav>
 <h1>{E(p["title"])}</h1>{render_body(p["body"])}{render_body(DEEPEN.get(p["slug"], []))}{render_body(MORE.get(p["slug"], []))}
-<div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>{('<a href="/tuer-zugefallen-darmstadt/">Tür zugefallen? Notöffnung in Darmstadt</a> · ' if p["slug"]=="tuer-zugefallen-darmstadt" else "")}Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
+<div class="cta"><b>Brauchen Sie Hilfe in Darmstadt?</b><br>{"".join(f'<a href="/{q["slug"]}/">{E(q["crumb"])}</a> · ' for q in [q for q in LANDS if q["svc"] == p["svc"]][:3])}Mehr zu <a href="/{svc[0]}/">{E(svc[1])}</a> in Darmstadt. Festpreis vorab am Telefon.<br><br>{tel_btn("btn")}</div>
 <h2>Einsatzorte in Darmstadt</h2><p class="chips">{dist}</p>
 <h2>Weitere Artikel</h2><ul>{more}</ul></main>""" + footer()
     add(f"/ratgeber/{p['slug']}/", body, "0.7")
@@ -547,6 +548,23 @@ add("/datenschutz/", body, index=False)
 
 
 
+# ---------- Seitenübersicht (HTML-Sitemap) ----------
+def _h1(path):
+    m = re.search(r"<h1[^>]*>(.*?)</h1>", pages[path], re.S)
+    return re.sub(r"<[^>]+>", "", m.group(1)).strip() if m else path
+def _grp(title, paths):
+    return f"<h2>{E(title)}</h2><ul>" + "".join(f'<li><a href="{p}">{_h1(p)}</a></li>' for p in paths) + "</ul>"
+_idx = [p for p, _ in sitemap]
+_svc = [f"/{x[0]}/" for x in SERVICES]
+_lnd = [f"/{q['slug']}/" for q in LANDS]
+_ort = [p for p in _idx if p.startswith("/schluesseldienst-")]
+_rat = [p for p in _idx if p.startswith("/ratgeber/") and p != "/ratgeber/"]
+_top = [p for p in _idx if p.startswith("/darmstadt/")]
+_map = (_grp("Leistungen", _svc) + _grp("Soforthilfe", _lnd) + _grp("Einsatzgebiete", ["/einsatzgebiet/"] + _ort)
+        + _grp("Ratgeber", ["/ratgeber/"] + _rat) + (_grp("Darmstadt", _top) if _top else "") + _grp("Kontakt", ["/kontakt/"]))
+add("/seitenuebersicht/", head("Seitenübersicht | ABA Schlüsseldienst Darmstadt", "Alle Seiten im Überblick: Leistungen, Soforthilfe, Einsatzgebiete in Darmstadt und Umgebung sowie alle Ratgeber-Artikel des ABA Schlüsseldienstes.", "/seitenuebersicht/") + header() +
+    f'<main class="wrap article"><h1>Seitenübersicht</h1><p class="lead">Alle Seiten des ABA Schlüsseldienstes für Darmstadt auf einen Blick.</p>{_map}</main>' + footer(), "0.4")
+
 # ---------- 404 ----------
 add("/404.html", head("Seite nicht gefunden", "Seite nicht gefunden", "/404.html", noindex=True) + header() +
     '<main class="wrap article"><h1>Seite nicht gefunden</h1><p><a href="/">Zur Startseite</a></p></main>' + footer(), index=False)
@@ -574,6 +592,21 @@ shutil.copy(os.path.join(ROOT, "assets", "hero-team.jpg"), os.path.join(OUT, "he
 shutil.copy(os.path.join(ROOT, "assets", "team.jpg"), os.path.join(OUT, "team.jpg"))
 for _f in ("hero-480.webp", "hero-720.webp", "team-640.webp", "team-1000.webp", "logo-92.png"):
     shutil.copy(os.path.join(ROOT, "assets", _f), os.path.join(OUT, _f))
+_llms = f"""# ABA Schlüsseldienst Darmstadt
+
+> Schlüsselnotdienst und Sicherheitstechnik für Darmstadt und Umgebung (ABA Schlüssel- & Sicherheitstechnik Güler GmbH). 24 Stunden erreichbar. Festpreis vorab am Telefon, Anfahrt in Darmstadt 19,- Euro. Telefon: {TEL}.
+
+## Leistungen
+""" + "".join(f"- [{x[1]}]({DOMAIN}/{x[0]}/)\n" for x in SERVICES) + """
+## Soforthilfe
+""" + "".join(f"- [{q['h1']}]({DOMAIN}/{q['slug']}/)\n" for q in LANDS) + f"""
+## Weitere Informationen
+- [Einsatzgebiete]({DOMAIN}/einsatzgebiet/)
+- [Ratgeber]({DOMAIN}/ratgeber/)
+- [Kontakt]({DOMAIN}/kontakt/)
+- [Seitenübersicht]({DOMAIN}/seitenuebersicht/)
+"""
+open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(_llms)
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for p, pr in sitemap:
