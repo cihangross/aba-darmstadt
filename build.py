@@ -148,7 +148,8 @@ def footer():
     return f"""<footer><div class="wrap fgrid">
 <div><h3>{E(CFG['brand'])} – Darmstadt</h3>
 <p><a class="fl" href="tel:{TEL}">{ICON_PHONE}<span>{E(PHONE)}</span></a><br><a class="fl" href="mailto:{E(CFG['email'])}">{ICON_MAIL}<span>{E(CFG['email'])}</span></a></p>
-<p class="small">Standort Darmstadt:<br>{E(CFG['dar_address'])}<br>Mobiler Einsatz im ganzen Raum Darmstadt</p></div>
+<p class="small">Standort Darmstadt:<br>{E(CFG['dar_address'])}<br>Mobiler Einsatz im ganzen Raum Darmstadt</p>
+<p class="small">Hauptsitz: <a href="{CFG['hq_url']}">{E(CFG['company'])}</a>, {E(CFG['hq_city'])}</p></div>
 <div><h3>Einzugsgebiete</h3><ul class="cols2"><li><a href="/einsatzgebiet/">Darmstadt</a></li>{dist}{towns}</ul></div>
 <div><h3>Rechtliches</h3><ul><li><a href="/ratgeber/">Blog</a></li><li><a href="/impressum/">Impressum</a></li><li><a href="/datenschutz/">Datenschutz</a></li></ul></div>
 </div>
@@ -171,7 +172,7 @@ def locksmith_schema():
          "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
               "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
               "opens": "00:00", "closes": "23:59"}],
-         "parentOrganization": {"@type": "Organization", "name": CFG["company"],
+         "parentOrganization": {"@type": "Organization", "name": CFG["company"], "url": CFG["hq_url"],
               "address": {"@type": "PostalAddress", "streetAddress": CFG["hq_street"], "postalCode": CFG["hq_zip"],
                           "addressLocality": CFG["hq_city"], "addressCountry": "DE"}}}
     return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
@@ -272,7 +273,7 @@ home = head("Schlüsseldienst Darmstadt 24h Notdienst | Festpreis | ABA",
 <p class="muted">Alle Orte im Überblick: <a href="/einsatzgebiet/">Einsatzgebiet</a></p></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">Bewertungen</p><h2>Das sagen unsere Kunden</h2><div class="revs">{REV_HTML}</div></div></section>
 <section class="s"><div class="wrap who"><p class="eyebrow">Transparenz</p><h2>Wer wir sind</h2>
-<div class="who-t"><p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur {E(CFG['company'])} mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div><div class="vis who-v"><div class="art photo"><picture><source type="image/webp" srcset="/team-640.webp 640w, /team-1000.webp 1000w" sizes="(max-width:900px) calc(100vw - 80px), 480px"><img src="/team.jpg" alt="Das Team von ABA Schlüsseldienst" width="1000" height="655" loading="lazy" decoding="async"></picture></div></div></div></section>
+<div class="who-t"><p class="muted">Sie finden uns in Darmstadt in der {E(CFG['dar_address'])}. Wir sind ein Familienbetrieb seit 1995 und gehören zur <a href="{CFG['hq_url']}">{E(CFG['company'])}</a> mit Hauptsitz in {E(CFG['hq_city'])}. Wir arbeiten auch für die Polizei und Behörden. Die meisten Einsätze fahren wir mobil zu Ihnen. Wie und wann wir bei Ihnen sind, erfahren Sie am Telefon, bevor Sie den Auftrag erteilen. Wenn Sie vorbeikommen möchten, bitten wir um eine kurze Terminabsprache.</p></div><div class="vis who-v"><div class="art photo"><picture><source type="image/webp" srcset="/team-640.webp 640w, /team-1000.webp 1000w" sizes="(max-width:900px) calc(100vw - 80px), 480px"><img src="/team.jpg" alt="Das Team von ABA Schlüsseldienst" width="1000" height="655" loading="lazy" decoding="async"></picture></div></div></div></section>
 <section class="s alt"><div class="wrap"><p class="eyebrow">FAQ</p><h2>Häufige Fragen</h2>{faq_html(FAQ)}
 <div class="cta"><h3>Ausgesperrt? Jetzt Festpreis erfragen.</h3><p class="muted">Wir sind rund um die Uhr für Sie da.</p><p>{tel_btn("btn big")}</p></div></div></section>
 <section class="s"><div class="wrap"><p class="eyebrow">Soforthilfe</p><h2>Häufige Notfälle in Darmstadt</h2><p class="plinks">{"".join(f'<a href="/{q["slug"]}/">{E(q["crumb"])}</a>' for q in LANDS)}</p></div></section>
