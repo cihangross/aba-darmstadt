@@ -505,7 +505,7 @@ IMP = f"""
 <h2>Vertreten durch</h2>
 <p>Selim Güler, Geschäftsführer</p>
 <h2>Kontakt</h2>
-<p>Telefon: 0721 / 41960<br>E-Mail: info@schluessel-aba.de<br>Web: www.schluessel-aba.de</p>
+<p>Telefon: +49 170 8174301<br>E-Mail: info@schluessel-aba.de<br>Web: www.schluessel-aba.de</p>
 <h2>Registereintrag</h2>
 <p>Eintragung im Handelsregister<br>Registergericht: Mannheim<br>Registernummer: HRB 730581</p>
 <h2>Umsatzsteuer-ID</h2>

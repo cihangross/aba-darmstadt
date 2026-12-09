@@ -10,7 +10,7 @@ Wichtig: Die Angaben müssen **auf jedem Portal und auf der Website identisch** 
 | Rechtlicher Name | Aba Schlüssel- & Sicherheitstechnik Güler GmbH |
 | Adresse | Karlstraße 47, 64283 Darmstadt |
 | Unternehmenssitz | Kelterstr. 1, 76227 Karlsruhe |
-| Telefon | (0721) 41960 (**vor dem Eintragen mit dem Kunden klären, ob für Darmstadt eine eigene Nummer gelten soll**) |
+| Telefon | +49 170 8174301 (**vor dem Eintragen mit dem Kunden klären, ob für Darmstadt eine eigene Nummer gelten soll**) |
 | E-Mail | info@schluessel-aba.de (ebenfalls klären) |
 | Website | echte Domain eintragen, sobald festgelegt |
 | Öffnungszeiten | Mo–So, 00:00–24:00 (Notdienst) |
