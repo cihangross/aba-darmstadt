@@ -97,6 +97,8 @@ LAND_BY_PATH = {f"/{d['slug']}/": d for d in LANDS}
 from deepen import DEEPEN
 from towns_a import T as _TA
 from towns_b import T as _TB
+from towns_c import C as TOWNS_C
+from towns_d import D as TOWNS_D
 TOWNS = {**_TA, **_TB}
 TOWN_SLUG = {v[0]: k for k, v in TOWNS.items()}
 assert all(n in TOWN_SLUG for n in AREAS_ALL), [n for n in AREAS_ALL if n not in TOWN_SLUG]
@@ -367,16 +369,24 @@ for idx, n in enumerate(AREAS_ALL):
     faqs = [(f"Wie schnell sind Sie in {name}?", f"Die Anfahrtszeit hängt von Ihrem Standort und der Auslastung ab. Wir nennen Ihnen am Telefon eine ehrliche Zeit für {name}, bevor Sie sich entscheiden."),
             (f"Was kostet ein Schlüsseldienst in {name}?", "Den Preis nennen wir vorab als Festpreis. Er richtet sich nach Tür, Uhrzeit, Entfernung und Aufwand. Änderungen gibt es nur mit Ihrer ausdrücklichen Zustimmung."),
             (f"Sind Sie in {name} auch nachts und am Wochenende erreichbar?", "Ja, unser Notdienst ist 24 Stunden an 365 Tagen erreichbar. Mögliche Zuschläge nennen wir Ihnen vorab im Gesamtpreis.")]
+    tc = TOWNS_C[slug]
+    faqs.insert(0, tc["faq"])
+    faqs.append((f"Welche Postleitzahl hat {name} und welche Orte gehören dazu?", f"{name} hat die Postleitzahl {tc['plz']} und liegt im Landkreis {tc['kreis']}. " + (f"Zum Einsatzgebiet gehören: {tc['teile']}." if tc["teile"] else "Die Gemeinde besteht aus einem einzigen Ort.")))
     title, desc = place_meta(name, idx + len(DISTRICTS))
     near = [AREAS_ALL[(idx + k) % len(AREAS_ALL)] for k in range(1, 9)]
     svc = "".join(f'<li><a href="/{s_[0]}/">{E(KW[s_[0]])} in {E(name)}</a></li>' for s_ in SERVICES)
     svc = "".join(f'<li><a href="/{q["slug"]}/">{E(q["crumb"])} in {E(name)}</a></li>' for q in LANDS) + svc
     ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in [POSTS[(idx * 3 + k) % len(POSTS)] for k in range(3)])
-    schema = locksmith_schema() + faq_schema(faqs)
+    svc_schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Service", "serviceType": "Schlüsselnotdienst", "name": f"Schlüsseldienst {name}", "provider": {"@type": "Locksmith", "name": CFG["company"], "telephone": CFG["phone_tel"]}, "areaServed": {"@type": "City", "name": name}}, ensure_ascii=False) + '</script>'
+    schema = locksmith_schema() + svc_schema + faq_schema(faqs)
+    facts = f'<li><b>Postleitzahl:</b> {E(tc["plz"])}</li><li><b>Landkreis:</b> {E(tc["kreis"])}</li>' + (f'<li><b>Ortsteile und Stadtteile:</b> {E(tc["teile"])}</li>' if tc["teile"] else '<li><b>Ortsteile:</b> keine, die Gemeinde besteht aus einem Ort</li>') + f'<li><b>Anbindung:</b> {E(tc["anb"])}</li><li><b>Notdienst:</b> 24 Stunden an 365 Tagen, Festpreis vorab am Telefon</li>'
     body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
 <h1>Schlüsseldienst <span class="acc">{E(name)}</span> – Notdienst 24h</h1><p class="lead">{E(lead)}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in paras)}
+<h2>Schlüsseldienst {E(name)}: Orts&shy;daten und Einsatzgebiet</h2><ul>{facts}</ul>
+<h2>Was in {E(name)} typisch ist</h2>{"".join(f"<p>{E(p)}</p>" for p in tc["p"])}
+<h2>Einbruchschutz und Alltag in {E(name)}</h2>{"".join(f"<p>{E(p)}</p>" for p in TOWNS_D[slug])}
 <h2>So läuft Ihr Einsatz in {E(name)}</h2>
 <ol class="steps"><li>Sie rufen an und sagen, wo Sie sind und welche Tür betroffen ist.</li><li>Wir nennen Ihnen den Festpreis und eine ehrliche Anfahrtszeit. Sie entscheiden in Ruhe.</li><li>Wir prüfen kurz Ihre Berechtigung und öffnen möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung und bezahlen erst nach erledigter Arbeit.</li></ol>
 <h2>Seriös und transparent</h2>
