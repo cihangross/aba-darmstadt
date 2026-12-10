@@ -336,6 +336,7 @@ for slug, name, short, paras, bullets in SERVICES:
 
 # ---------- Ortsseiten ----------
 from districts_content import D as DC
+from districts_extra import X as DX
 for slug, name, area, intro in DISTRICTS:
     c = DC[slug]
     didx = [d_[0] for d_ in DISTRICTS].index(slug)
@@ -345,19 +346,25 @@ for slug, name, area, intro in DISTRICTS:
     ratg = "".join(f'<li><a href="/ratgeber/{p_["slug"]}/">{E(p_["title"])}</a></li>' for p_ in POSTS[didx % 10::10][:1] + POSTS[(didx + 3) % len(POSTS)::7][:2])
     others = "".join(f'<a href="/schluesseldienst-{d[0]}/">{E(d[1])}</a>' for d in DISTRICTS if d[0] != slug)
     secs = "".join(f"<h2>{E(h)}</h2>" + "".join(f"<p>{E(p)}</p>" for p in ps) for h, ps in c["sections"])
-    schema = locksmith_schema() + faq_schema(c["faq"])
+    dx = DX[slug]
+    dfaq = list(c["faq"]) + [dx["faq"]]
+    svc_schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Service", "serviceType": "Schlüsselnotdienst", "name": f"Schlüsseldienst {name}", "provider": {"@type": "Locksmith", "name": CFG["company"], "telephone": CFG["phone_tel"]}, "areaServed": {"@type": "Place", "name": f"{name}, Darmstadt"}}, ensure_ascii=False) + '</script>'
+    schema = locksmith_schema() + svc_schema + faq_schema(dfaq)
+    dfacts = f'<li><b>Lage:</b> {E(dx["lage"])}</li><li><b>Anbindung:</b> {E(dx["anb"])}</li><li><b>Wohnstruktur:</b> {E(dx["wohn"])}</li><li><b>Notdienst:</b> 24 Stunden an 365 Tagen, Festpreis vorab am Telefon</li>'
     body = head(title, desc, f"/schluesseldienst-{slug}/", schema) + header() + f"""
 <main class="wrap article"><nav class="crumb"><a href="/">Start</a> › <a href="/einsatzgebiet/">Einsatzgebiet</a> › {E(name)}</nav>
 <h1>Schlüsseldienst <span class="acc">{E(name)}</span> – Notdienst 24h</h1><p class="lead">{E(c["lead"])}</p><p>{tel_btn("btn big")}</p>
 {"".join(f"<p>{E(p)}</p>" for p in c["intro"])}
 {secs}
+<h2>Schlüsseldienst {E(name)}: Orts&shy;daten</h2><ul>{dfacts}</ul>
+<h2>Was in {E(name)} typisch ist</h2>{"".join(f"<p>{E(p)}</p>" for p in dx["p"])}
 <h2>So läuft Ihr Einsatz in {E(name)}</h2>
 <ol class="steps"><li>Sie rufen an und sagen, wo Sie sind und welche Tür betroffen ist.</li><li>Wir nennen Ihnen den Festpreis und die Anfahrtszeit. Sie entscheiden in Ruhe.</li><li>Wir prüfen kurz Ihre Berechtigung und öffnen möglichst ohne Schaden.</li><li>Sie erhalten eine ordentliche Rechnung und bezahlen erst nach erledigter Arbeit.</li></ol>
 <h2>Ihre Sicherheit steht im Vordergrund</h2>
 <p>Seriös erkennen Sie uns daran, dass wir den Preis vorher nennen, uns Ihre Berechtigung zeigen lassen und Änderungen nur mit Ihrer ausdrücklichen Zustimmung vornehmen. Unseren Standort in Darmstadt finden Sie in der {E(CFG["dar_address"])}. Hintergründe lesen Sie im Ratgeber <a href="/ratgeber/schluesseldienst-kosten-darmstadt-abzocke-erkennen/">Kosten und Abzocke erkennen</a>.</p>
 <h2>Leistungen in {E(name)}</h2><ul>{svc}</ul>
 <h2>Ratgeber für {E(name)}</h2><ul>{ratg}</ul>
-<h2>Häufige Fragen zu {E(name)}</h2>{faq_html(c["faq"])}
+<h2>Häufige Fragen zu {E(name)}</h2>{faq_html(dfaq)}
 <div class="cta"><h3>Jetzt in {E(name)} Hilfe holen</h3><p class="muted">Festpreis vorab, 24 Stunden erreichbar.</p><p>{tel_btn("btn big")}</p></div>
 <h2>Weitere Stadtteile</h2><p class="chips">{others}</p></main>""" + footer()
     add(f"/schluesseldienst-{slug}/", body, "0.8")
